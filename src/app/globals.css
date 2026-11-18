@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
+/*
+  Sistema visual RODALIA
+  Confianza #0B1F3A · Primario #1F5EFF · Energía #FF6A13 · Sello #0B7A3B
+  Fondo #F5F7FA · Tarjeta #FFFFFF · Línea #D9DFE8 · Secundario #5A6678
+  Títulos y precios: Space Grotesk 700. Cuerpo: Inter 400 / 500 / 600.
+  Escala: 32 / 24 / 18 / 16 / 14 px. Mínimo de texto 14 px.
+  Controles: 48 px de alto y 12 px de radio. Tarjetas: 14 px de radio.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f7fa;
+  --foreground: #0b1f3a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-confianza: #0b1f3a;
+  --color-primario: #1f5eff;
+  --color-energia: #ff6a13;
+  --color-sello: #0b7a3b;
+  --color-fondo: #f5f7fa;
+  --color-tarjeta: #ffffff;
+  --color-linea: #d9dfe8;
+  --color-secundario: #5a6678;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+
+  --radius-control: 12px;
+  --radius-tarjeta: 14px;
+
+  --text-display: 32px;
+  --text-display--line-height: 1.15;
+  --text-titulo: 24px;
+  --text-titulo--line-height: 1.2;
+  --text-subtitulo: 18px;
+  --text-subtitulo--line-height: 1.35;
+  --text-cuerpo: 16px;
+  --text-cuerpo--line-height: 1.5;
+  --text-nota: 14px;
+  --text-nota--line-height: 1.4;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-confianza);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
 }
