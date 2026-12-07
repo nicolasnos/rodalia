@@ -8,4 +8,10 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/Department'
+export type * from './models/City'
+export type * from './models/Seller'
+export type * from './models/Vehicle'
+export type * from './models/VehiclePhoto'
+export type * from './models/VehicleExternalLink'
 export type * from './commonInputTypes'

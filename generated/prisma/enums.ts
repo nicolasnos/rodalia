@@ -9,7 +9,99 @@
 * 🟢 You can import this file directly.
 */
 
+export const SellerType = {
+  INDIVIDUAL: 'INDIVIDUAL',
+  DEALERSHIP: 'DEALERSHIP'
+} as const
+
+export type SellerType = (typeof SellerType)[keyof typeof SellerType]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const SellerStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  SUSPENDED: 'SUSPENDED'
+} as const
+
+export type SellerStatus = (typeof SellerStatus)[keyof typeof SellerStatus]
+
+
+export const VehicleCondition = {
+  NEW: 'NEW',
+  USED: 'USED'
+} as const
+
+export type VehicleCondition = (typeof VehicleCondition)[keyof typeof VehicleCondition]
+
+
+export const VehicleStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  RESERVED: 'RESERVED',
+  SOLD: 'SOLD',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type VehicleStatus = (typeof VehicleStatus)[keyof typeof VehicleStatus]
+
+
+export const BodyType = {
+  SEDAN: 'SEDAN',
+  HATCHBACK: 'HATCHBACK',
+  SUV: 'SUV',
+  PICKUP: 'PICKUP',
+  COUPE: 'COUPE',
+  CONVERTIBLE: 'CONVERTIBLE',
+  VAN: 'VAN',
+  WAGON: 'WAGON',
+  OTHER: 'OTHER'
+} as const
+
+export type BodyType = (typeof BodyType)[keyof typeof BodyType]
+
+
+export const FuelType = {
+  GASOLINE: 'GASOLINE',
+  DIESEL: 'DIESEL',
+  HYBRID: 'HYBRID',
+  PLUG_IN_HYBRID: 'PLUG_IN_HYBRID',
+  ELECTRIC: 'ELECTRIC',
+  LPG: 'LPG',
+  OTHER: 'OTHER'
+} as const
+
+export type FuelType = (typeof FuelType)[keyof typeof FuelType]
+
+
+export const TransmissionType = {
+  MANUAL: 'MANUAL',
+  AUTOMATIC: 'AUTOMATIC',
+  CVT: 'CVT',
+  DUAL_CLUTCH: 'DUAL_CLUTCH',
+  OTHER: 'OTHER'
+} as const
+
+export type TransmissionType = (typeof TransmissionType)[keyof typeof TransmissionType]
+
+
+export const DrivetrainType = {
+  FWD: 'FWD',
+  RWD: 'RWD',
+  AWD: 'AWD',
+  FOUR_WD: 'FOUR_WD',
+  OTHER: 'OTHER'
+} as const
+
+export type DrivetrainType = (typeof DrivetrainType)[keyof typeof DrivetrainType]
+
+
+export const ExternalLinkType = {
+  VIDEO: 'VIDEO',
+  YOUTUBE: 'YOUTUBE',
+  INSTAGRAM: 'INSTAGRAM',
+  FACEBOOK: 'FACEBOOK',
+  WEBSITE: 'WEBSITE',
+  OTHER: 'OTHER'
+} as const
+
+export type ExternalLinkType = (typeof ExternalLinkType)[keyof typeof ExternalLinkType]

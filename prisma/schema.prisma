@@ -6,3 +6,207 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum SellerType {
+  INDIVIDUAL
+  DEALERSHIP
+}
+
+enum SellerStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum VehicleCondition {
+  NEW
+  USED
+}
+
+enum VehicleStatus {
+  DRAFT
+  PUBLISHED
+  RESERVED
+  SOLD
+  ARCHIVED
+}
+
+enum BodyType {
+  SEDAN
+  HATCHBACK
+  SUV
+  PICKUP
+  COUPE
+  CONVERTIBLE
+  VAN
+  WAGON
+  OTHER
+}
+
+enum FuelType {
+  GASOLINE
+  DIESEL
+  HYBRID
+  PLUG_IN_HYBRID
+  ELECTRIC
+  LPG
+  OTHER
+}
+
+enum TransmissionType {
+  MANUAL
+  AUTOMATIC
+  CVT
+  DUAL_CLUTCH
+  OTHER
+}
+
+enum DrivetrainType {
+  FWD
+  RWD
+  AWD
+  FOUR_WD
+  OTHER
+}
+
+enum ExternalLinkType {
+  VIDEO
+  YOUTUBE
+  INSTAGRAM
+  FACEBOOK
+  WEBSITE
+  OTHER
+}
+
+model Department {
+  id        String   @id @default(uuid()) @db.Uuid
+  daneCode  String   @unique @db.VarChar(2)
+  name      String   @db.VarChar(100)
+  cities    City[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([name])
+}
+
+model City {
+  id           String     @id @default(uuid()) @db.Uuid
+  daneCode     String     @unique @db.VarChar(5)
+  name         String     @db.VarChar(100)
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  departmentId String     @db.Uuid
+  sellers      Seller[]
+  vehicles     Vehicle[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([departmentId, name])
+}
+
+model Seller {
+  id              String       @id @default(uuid()) @db.Uuid
+  type            SellerType
+  status          SellerStatus @default(ACTIVE)
+  displayName     String       @db.VarChar(120)
+  legalName       String?      @db.VarChar(160)
+  description     String?
+  profileImageUrl String?
+  email           String?      @unique @db.VarChar(254)
+  phone           String?      @db.VarChar(30)
+  whatsapp        String?      @db.VarChar(30)
+  websiteUrl      String?
+  isVerified      Boolean      @default(false)
+  ratingAverage   Decimal      @default(0) @db.Decimal(2, 1)
+  completedSales  Int          @default(0)
+  city            City         @relation(fields: [cityId], references: [id], onDelete: Restrict)
+  cityId          String       @db.Uuid
+  vehicles        Vehicle[]
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([cityId, status])
+  @@index([type, status])
+}
+
+model Vehicle {
+  id                   String                @id @default(uuid()) @db.Uuid
+  seller               Seller                @relation(fields: [sellerId], references: [id], onDelete: Restrict)
+  sellerId             String                @db.Uuid
+  city                 City                  @relation(fields: [cityId], references: [id], onDelete: Restrict)
+  cityId               String                @db.Uuid
+  slug                 String                @unique @db.VarChar(180)
+  status               VehicleStatus         @default(DRAFT)
+  condition            VehicleCondition      @default(USED)
+  make                 String                @db.VarChar(80)
+  model                String                @db.VarChar(80)
+  trim                 String?               @db.VarChar(100)
+  year                 Int                   @db.SmallInt
+  bodyType             BodyType
+  description          String
+  mileageKm            Int
+  engineDescription    String?               @db.VarChar(120)
+  engineDisplacementCc Int?
+  cylinders            Int?                  @db.SmallInt
+  horsepower           Int?
+  fuelType             FuelType
+  transmission         TransmissionType
+  drivetrain           DrivetrainType?
+  exteriorColor        String                @db.VarChar(60)
+  interiorColor        String?               @db.VarChar(60)
+  doors                Int?                  @db.SmallInt
+  seats                Int?                  @db.SmallInt
+  ownersCount          Int?                  @db.SmallInt
+  vin                  String?               @unique @db.VarChar(17)
+  licensePlate         String?               @unique @db.VarChar(10)
+  price                Decimal               @db.Decimal(14, 2)
+  currency             String                @default("COP") @db.Char(3)
+  isNegotiable         Boolean               @default(false)
+  acceptsTrade         Boolean               @default(false)
+  features             String[]              @default([])
+  photos               VehiclePhoto[]
+  externalLinks        VehicleExternalLink[]
+  publishedAt          DateTime?
+  soldAt               DateTime?
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+
+  @@index([sellerId, status])
+  @@index([cityId, status])
+  @@index([make, model, year])
+  @@index([status, price])
+  @@index([status, fuelType])
+  @@index([status, transmission])
+  @@index([status, publishedAt])
+}
+
+model VehiclePhoto {
+  id        String   @id @default(uuid()) @db.Uuid
+  vehicle   Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  vehicleId String   @db.Uuid
+  url       String
+  altText   String?  @db.VarChar(180)
+  sortOrder Int      @default(0)
+  isPrimary Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([vehicleId, sortOrder])
+  @@unique([vehicleId, url])
+  @@index([vehicleId, isPrimary])
+}
+
+model VehicleExternalLink {
+  id        String           @id @default(uuid()) @db.Uuid
+  vehicle   Vehicle          @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  vehicleId String           @db.Uuid
+  type      ExternalLinkType @default(OTHER)
+  label     String?          @db.VarChar(100)
+  url       String
+  sortOrder Int              @default(0)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  @@unique([vehicleId, sortOrder])
+  @@unique([vehicleId, url])
+  @@index([vehicleId, type])
+}

@@ -51,7 +51,12 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-
+  Department: 'Department',
+  City: 'City',
+  Seller: 'Seller',
+  Vehicle: 'Vehicle',
+  VehiclePhoto: 'VehiclePhoto',
+  VehicleExternalLink: 'VehicleExternalLink'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -68,4 +73,144 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const DepartmentScalarFieldEnum = {
+  id: 'id',
+  daneCode: 'daneCode',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DepartmentScalarFieldEnum = (typeof DepartmentScalarFieldEnum)[keyof typeof DepartmentScalarFieldEnum]
+
+
+export const CityScalarFieldEnum = {
+  id: 'id',
+  daneCode: 'daneCode',
+  name: 'name',
+  departmentId: 'departmentId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CityScalarFieldEnum = (typeof CityScalarFieldEnum)[keyof typeof CityScalarFieldEnum]
+
+
+export const SellerScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  status: 'status',
+  displayName: 'displayName',
+  legalName: 'legalName',
+  description: 'description',
+  profileImageUrl: 'profileImageUrl',
+  email: 'email',
+  phone: 'phone',
+  whatsapp: 'whatsapp',
+  websiteUrl: 'websiteUrl',
+  isVerified: 'isVerified',
+  ratingAverage: 'ratingAverage',
+  completedSales: 'completedSales',
+  cityId: 'cityId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SellerScalarFieldEnum = (typeof SellerScalarFieldEnum)[keyof typeof SellerScalarFieldEnum]
+
+
+export const VehicleScalarFieldEnum = {
+  id: 'id',
+  sellerId: 'sellerId',
+  cityId: 'cityId',
+  slug: 'slug',
+  status: 'status',
+  condition: 'condition',
+  make: 'make',
+  model: 'model',
+  trim: 'trim',
+  year: 'year',
+  bodyType: 'bodyType',
+  description: 'description',
+  mileageKm: 'mileageKm',
+  engineDescription: 'engineDescription',
+  engineDisplacementCc: 'engineDisplacementCc',
+  cylinders: 'cylinders',
+  horsepower: 'horsepower',
+  fuelType: 'fuelType',
+  transmission: 'transmission',
+  drivetrain: 'drivetrain',
+  exteriorColor: 'exteriorColor',
+  interiorColor: 'interiorColor',
+  doors: 'doors',
+  seats: 'seats',
+  ownersCount: 'ownersCount',
+  vin: 'vin',
+  licensePlate: 'licensePlate',
+  price: 'price',
+  currency: 'currency',
+  isNegotiable: 'isNegotiable',
+  acceptsTrade: 'acceptsTrade',
+  features: 'features',
+  publishedAt: 'publishedAt',
+  soldAt: 'soldAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VehicleScalarFieldEnum = (typeof VehicleScalarFieldEnum)[keyof typeof VehicleScalarFieldEnum]
+
+
+export const VehiclePhotoScalarFieldEnum = {
+  id: 'id',
+  vehicleId: 'vehicleId',
+  url: 'url',
+  altText: 'altText',
+  sortOrder: 'sortOrder',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VehiclePhotoScalarFieldEnum = (typeof VehiclePhotoScalarFieldEnum)[keyof typeof VehiclePhotoScalarFieldEnum]
+
+
+export const VehicleExternalLinkScalarFieldEnum = {
+  id: 'id',
+  vehicleId: 'vehicleId',
+  type: 'type',
+  label: 'label',
+  url: 'url',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VehicleExternalLinkScalarFieldEnum = (typeof VehicleExternalLinkScalarFieldEnum)[keyof typeof VehicleExternalLinkScalarFieldEnum]
+
+
+export const SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+} as const
+
+export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

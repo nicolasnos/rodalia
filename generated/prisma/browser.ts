@@ -17,4 +17,33 @@ import * as Prisma from './internal/prismaNamespaceBrowser'
 export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
-
+/**
+ * Model Department
+ * 
+ */
+export type Department = Prisma.DepartmentModel
+/**
+ * Model City
+ * 
+ */
+export type City = Prisma.CityModel
+/**
+ * Model Seller
+ * 
+ */
+export type Seller = Prisma.SellerModel
+/**
+ * Model Vehicle
+ * 
+ */
+export type Vehicle = Prisma.VehicleModel
+/**
+ * Model VehiclePhoto
+ * 
+ */
+export type VehiclePhoto = Prisma.VehiclePhotoModel
+/**
+ * Model VehicleExternalLink
+ * 
+ */
+export type VehicleExternalLink = Prisma.VehicleExternalLinkModel
