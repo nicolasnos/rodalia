@@ -7,8 +7,14 @@ datasource db {
   provider = "postgresql"
 }
 
+enum UserStatus {
+  ACTIVE
+  DISABLED
+}
+
 enum SellerType {
-  INDIVIDUAL
+  CASUAL
+  RECURRING
   DEALERSHIP
 }
 
@@ -16,6 +22,16 @@ enum SellerStatus {
   ACTIVE
   INACTIVE
   SUSPENDED
+}
+
+enum SellerPlan {
+  FREE
+  PRO
+}
+
+enum VehicleType {
+  CAR
+  MOTORCYCLE
 }
 
 enum VehicleCondition {
@@ -69,13 +85,16 @@ enum DrivetrainType {
   OTHER
 }
 
-enum ExternalLinkType {
-  VIDEO
-  YOUTUBE
-  INSTAGRAM
-  FACEBOOK
-  WEBSITE
-  OTHER
+enum SaleStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+  EXPIRED
+}
+
+enum SaleConfirmationSource {
+  BUYER
+  ADMIN
 }
 
 model Department {
@@ -90,41 +109,70 @@ model Department {
 }
 
 model City {
-  id           String     @id @default(uuid()) @db.Uuid
-  daneCode     String     @unique @db.VarChar(5)
-  name         String     @db.VarChar(100)
-  department   Department @relation(fields: [departmentId], references: [id], onDelete: Restrict)
-  departmentId String     @db.Uuid
-  sellers      Seller[]
-  vehicles     Vehicle[]
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
+  id            String         @id @default(uuid()) @db.Uuid
+  daneCode      String         @unique @db.VarChar(5)
+  name          String         @db.VarChar(100)
+  department    Department     @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  departmentId  String         @db.Uuid
+  neighborhoods Neighborhood[]
+  sellers       Seller[]
+  vehicles      Vehicle[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
 
   @@index([departmentId, name])
 }
 
+model Neighborhood {
+  id        String    @id @default(uuid()) @db.Uuid
+  name      String    @db.VarChar(100)
+  city      City      @relation(fields: [cityId], references: [id], onDelete: Restrict)
+  cityId    String    @db.Uuid
+  sellers   Seller[]
+  vehicles  Vehicle[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([cityId, name])
+}
+
+model User {
+  id              String     @id @default(uuid()) @db.Uuid
+  email           String     @unique @db.VarChar(254)
+  passwordHash    String     @db.VarChar(255)
+  status          UserStatus @default(ACTIVE)
+  emailVerifiedAt DateTime?
+  seller          Seller?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+}
+
 model Seller {
-  id              String       @id @default(uuid()) @db.Uuid
-  type            SellerType
-  status          SellerStatus @default(ACTIVE)
-  displayName     String       @db.VarChar(120)
-  legalName       String?      @db.VarChar(160)
+  id              String        @id @default(uuid()) @db.Uuid
+  user            User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  userId          String        @unique @db.Uuid
+  type            SellerType    @default(CASUAL)
+  status          SellerStatus  @default(ACTIVE)
+  plan            SellerPlan    @default(FREE)
+  planExpiresAt   DateTime?
+  displayName     String        @db.VarChar(120)
+  legalName       String?       @db.VarChar(160)
   description     String?
   profileImageUrl String?
-  email           String?      @unique @db.VarChar(254)
-  phone           String?      @db.VarChar(30)
-  whatsapp        String?      @db.VarChar(30)
+  phone           String?       @db.VarChar(30)
+  whatsapp        String?       @db.VarChar(30)
   websiteUrl      String?
-  isVerified      Boolean      @default(false)
-  ratingAverage   Decimal      @default(0) @db.Decimal(2, 1)
-  completedSales  Int          @default(0)
-  city            City         @relation(fields: [cityId], references: [id], onDelete: Restrict)
-  cityId          String       @db.Uuid
+  isVerified      Boolean       @default(false)
+  city            City          @relation(fields: [cityId], references: [id], onDelete: Restrict)
+  cityId          String        @db.Uuid
+  neighborhood    Neighborhood? @relation(fields: [neighborhoodId], references: [id], onDelete: Restrict)
+  neighborhoodId  String?       @db.Uuid
   vehicles        Vehicle[]
-  createdAt       DateTime     @default(now())
-  updatedAt       DateTime     @updatedAt
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
 
   @@index([cityId, status])
+  @@index([neighborhoodId, status])
   @@index([type, status])
 }
 
@@ -134,14 +182,17 @@ model Vehicle {
   sellerId             String                @db.Uuid
   city                 City                  @relation(fields: [cityId], references: [id], onDelete: Restrict)
   cityId               String                @db.Uuid
+  neighborhood         Neighborhood?         @relation(fields: [neighborhoodId], references: [id], onDelete: Restrict)
+  neighborhoodId       String?               @db.Uuid
   slug                 String                @unique @db.VarChar(180)
   status               VehicleStatus         @default(DRAFT)
+  vehicleType          VehicleType
   condition            VehicleCondition      @default(USED)
   make                 String                @db.VarChar(80)
   model                String                @db.VarChar(80)
   trim                 String?               @db.VarChar(100)
   year                 Int                   @db.SmallInt
-  bodyType             BodyType
+  bodyType             BodyType?
   description          String
   mileageKm            Int
   engineDescription    String?               @db.VarChar(120)
@@ -156,8 +207,10 @@ model Vehicle {
   doors                Int?                  @db.SmallInt
   seats                Int?                  @db.SmallInt
   ownersCount          Int?                  @db.SmallInt
-  vin                  String?               @unique @db.VarChar(17)
-  licensePlate         String?               @unique @db.VarChar(10)
+  /// Private. API responses must omit the full value.
+  vin                  String?               @db.VarChar(17)
+  /// Private. API responses must omit the full value or expose only its last digit.
+  licensePlate         String?               @db.VarChar(10)
   price                Decimal               @db.Decimal(14, 2)
   currency             String                @default("COP") @db.Char(3)
   isNegotiable         Boolean               @default(false)
@@ -165,6 +218,9 @@ model Vehicle {
   features             String[]              @default([])
   photos               VehiclePhoto[]
   externalLinks        VehicleExternalLink[]
+  sales                Sale[]                @relation("VehicleSales")
+  confirmedSale        Sale?                 @relation("VehicleConfirmedSale", fields: [confirmedSaleId], references: [id], onDelete: Restrict)
+  confirmedSaleId      String?               @unique @db.Uuid
   publishedAt          DateTime?
   soldAt               DateTime?
   createdAt            DateTime              @default(now())
@@ -172,7 +228,9 @@ model Vehicle {
 
   @@index([sellerId, status])
   @@index([cityId, status])
+  @@index([neighborhoodId, status])
   @@index([make, model, year])
+  @@index([vehicleType, status])
   @@index([status, price])
   @@index([status, fuelType])
   @@index([status, transmission])
@@ -195,18 +253,79 @@ model VehiclePhoto {
   @@index([vehicleId, isPrimary])
 }
 
+model Marketplace {
+  id         String                @id @default(uuid()) @db.Uuid
+  slug       String                @unique @db.VarChar(50)
+  name       String                @db.VarChar(100)
+  baseUrl    String
+  urlPattern String
+  isActive   Boolean               @default(true)
+  links      VehicleExternalLink[]
+  createdAt  DateTime              @default(now())
+  updatedAt  DateTime              @updatedAt
+}
+
+/// Links are shown with the fixed disclosure "Enlace aportado por el vendedor".
 model VehicleExternalLink {
-  id        String           @id @default(uuid()) @db.Uuid
-  vehicle   Vehicle          @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
-  vehicleId String           @db.Uuid
-  type      ExternalLinkType @default(OTHER)
-  label     String?          @db.VarChar(100)
-  url       String
-  sortOrder Int              @default(0)
-  createdAt DateTime         @default(now())
-  updatedAt DateTime         @updatedAt
+  id            String      @id @default(uuid()) @db.Uuid
+  vehicle       Vehicle     @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  vehicleId     String      @db.Uuid
+  marketplace   Marketplace @relation(fields: [marketplaceId], references: [id], onDelete: Restrict)
+  marketplaceId String      @db.Uuid
+  url           String
+  sortOrder     Int         @default(0)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
 
   @@unique([vehicleId, sortOrder])
   @@unique([vehicleId, url])
-  @@index([vehicleId, type])
+  @@index([marketplaceId])
+}
+
+model PlatformSettings {
+  id                      String   @id @default("default") @db.VarChar(30)
+  recurringSalesThreshold Int      @default(4)
+  recurringWindowDays     Int      @default(183)
+  confirmationExpiryDays  Int      @default(7)
+  updatedAt               DateTime @updatedAt
+}
+
+model Sale {
+  id                    String                  @id @default(uuid()) @db.Uuid
+  vehicle               Vehicle                 @relation("VehicleSales", fields: [vehicleId], references: [id], onDelete: Restrict)
+  vehicleId             String                  @db.Uuid
+  status                SaleStatus              @default(PENDING)
+  buyerDisplayName      String                  @db.VarChar(80)
+  /// Private. Never expose in public API responses.
+  buyerPhone            String                  @db.VarChar(30)
+  confirmationTokenHash String                  @unique @db.VarChar(128)
+  expiresAt             DateTime
+  tokenUsedAt           DateTime?
+  confirmedAt           DateTime?
+  rejectedAt            DateTime?
+  confirmationSource    SaleConfirmationSource?
+  adminNote             String?
+  confirmedForVehicle   Vehicle?                @relation("VehicleConfirmedSale")
+  review                Review?
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+
+  @@index([vehicleId, status])
+  @@index([status, expiresAt])
+}
+
+model Review {
+  id                   String    @id @default(uuid()) @db.Uuid
+  sale                 Sale      @relation(fields: [saleId], references: [id], onDelete: Restrict)
+  saleId               String    @unique @db.Uuid
+  rating               Int       @db.SmallInt
+  comment              String?
+  vehicleAsDescribed   Boolean
+  communicationClear   Boolean
+  documentsInOrder     Boolean
+  wouldRecommendSeller Boolean
+  sellerResponse       String?
+  sellerRespondedAt    DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
 }
