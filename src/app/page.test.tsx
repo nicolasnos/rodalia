@@ -1,23 +1,34 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { redirect } from "next/navigation";
+import { describe, expect, it, vi } from "vitest";
 
 import Home from "./page";
 
-describe("Home", () => {
-  it("muestra la tarjeta disponible y la vendida", () => {
-    render(<Home />);
+const { getCurrentSellerMock } = vi.hoisted(() => ({
+  getCurrentSellerMock: vi.fn(),
+}));
 
-    expect(
-      screen.getByRole("heading", { name: /mazda 3 touring 2019/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: /renault duster 2017/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /escribir por whatsapp/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /ya no está disponible/i }),
-    ).toBeDisabled();
+vi.mock("@/lib/auth", () => ({
+  getCurrentSeller: getCurrentSellerMock,
+}));
+
+vi.mock("next/navigation", () => ({
+  redirect: vi.fn(),
+}));
+
+describe("Home", () => {
+  it("envía al login cuando no hay una sesión válida", async () => {
+    getCurrentSellerMock.mockResolvedValueOnce(null);
+
+    await Home();
+
+    expect(redirect).toHaveBeenCalledWith("/entrar");
+  });
+
+  it("envía al perfil cuando hay una sesión válida", async () => {
+    getCurrentSellerMock.mockResolvedValueOnce({ seller: {} });
+
+    await Home();
+
+    expect(redirect).toHaveBeenCalledWith("/cuenta");
   });
 });
