@@ -1,13 +1,19 @@
+import Image from "next/image";
+import Link from "next/link";
+
 export type VehicleStatus = "disponible" | "vendido";
 
 export type VehicleListing = {
   id: string;
   status: VehicleStatus;
-  photoLabel: string;
+  photoUrl?: string;
+  photoAlt?: string;
   price: string;
   title: string;
   specs: string;
   tags?: string[];
+  relevantLinks?: string[];
+  editHref?: string;
   seller: {
     initials: string;
     name: string;
@@ -31,20 +37,31 @@ export function VehicleCard({ listing }: { listing: VehicleListing }) {
   const sold = listing.status === "vendido";
 
   return (
-    <article className="flex w-full max-w-[360px] flex-col overflow-hidden rounded-tarjeta bg-tarjeta shadow-[0_8px_24px_rgba(11,31,58,0.08)]">
+    <article className="rounded-tarjeta bg-tarjeta flex w-full max-w-[360px] flex-col overflow-hidden shadow-[0_8px_24px_rgba(11,31,58,0.08)]">
       <div
         className={`relative flex h-[168px] items-center justify-center ${photoTone[listing.status]}`}
       >
+        {listing.photoUrl ? (
+          <Image
+            src={listing.photoUrl}
+            alt={listing.photoAlt ?? listing.title}
+            fill
+            sizes="(max-width: 640px) 100vw, 360px"
+            className="object-cover"
+          />
+        ) : null}
         <span
-          className={`absolute top-3 left-3 rounded-full px-3 py-1 text-nota font-medium text-white ${
+          className={`text-nota absolute top-3 left-3 z-[1] rounded-full px-3 py-1 font-medium text-white ${
             sold ? "bg-confianza" : "bg-sello"
           }`}
         >
           {sold ? "Vendido" : "Disponible"}
         </span>
-        <p className="font-display text-cuerpo font-bold tracking-wide text-white">
-          {listing.photoLabel}
-        </p>
+        {!listing.photoUrl ? (
+          <p className="font-display text-cuerpo font-bold tracking-wide text-white">
+            Sin foto
+          </p>
+        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col gap-3 px-4 pt-4 pb-4">
@@ -71,7 +88,7 @@ export function VehicleCard({ listing }: { listing: VehicleListing }) {
             {listing.tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full border border-linea px-3 py-1 text-nota text-confianza"
+                className="border-linea text-nota text-confianza rounded-full border px-3 py-1"
               >
                 {tag}
               </li>
@@ -79,19 +96,39 @@ export function VehicleCard({ listing }: { listing: VehicleListing }) {
           </ul>
         ) : null}
 
+        {listing.relevantLinks && listing.relevantLinks.length > 0 ? (
+          <div className="text-nota">
+            <p className="text-secundario">Enlaces aportados por el vendedor</p>
+            <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
+              {listing.relevantLinks.map((url, index) => (
+                <li key={url}>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-primario font-semibold hover:underline"
+                  >
+                    Ver enlace {index + 1}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
         <div className="mt-auto flex items-center gap-3 pt-1">
           <span
             aria-hidden
-            className="grid size-10 shrink-0 place-items-center rounded-full bg-confianza text-nota font-semibold text-white"
+            className="bg-confianza text-nota grid size-10 shrink-0 place-items-center rounded-full font-semibold text-white"
           >
             {listing.seller.initials}
           </span>
           <div className="min-w-0">
-            <p className="text-cuerpo font-semibold text-confianza">
+            <p className="text-cuerpo text-confianza font-semibold">
               {listing.seller.name}
             </p>
             {listing.seller.verified ? (
-              <p className="text-nota font-medium text-sello">
+              <p className="text-nota text-sello font-medium">
                 <span aria-hidden>✓ </span>
                 Verificado
                 {listing.seller.rating ? ` · ${listing.seller.rating}` : ""}
@@ -104,18 +141,27 @@ export function VehicleCard({ listing }: { listing: VehicleListing }) {
           </div>
         </div>
 
+        {listing.editHref ? (
+          <Link
+            href={listing.editHref}
+            className="rounded-control border-linea text-cuerpo text-confianza hover:border-primario flex h-12 w-full items-center justify-center border font-semibold"
+          >
+            Editar publicación
+          </Link>
+        ) : null}
+
         {sold || !listing.action.href ? (
           <button
             type="button"
             disabled
-            className="mt-1 flex h-12 w-full items-center justify-center rounded-control bg-[#e7ebf1] text-cuerpo font-semibold text-secundario"
+            className="rounded-control text-cuerpo text-secundario mt-1 flex h-12 w-full items-center justify-center bg-[#e7ebf1] font-semibold"
           >
             {listing.action.label}
           </button>
         ) : (
           <a
             href={listing.action.href}
-            className="mt-1 flex h-12 w-full items-center justify-center gap-2 rounded-control bg-energia text-cuerpo font-semibold text-confianza"
+            className="rounded-control bg-energia text-cuerpo text-confianza mt-1 flex h-12 w-full items-center justify-center gap-2 font-semibold"
           >
             <WhatsAppIcon />
             {listing.action.label}
@@ -128,11 +174,7 @@ export function VehicleCard({ listing }: { listing: VehicleListing }) {
 
 function WhatsAppIcon() {
   return (
-    <svg
-      aria-hidden
-      viewBox="0 0 24 24"
-      className="size-5 fill-current"
-    >
+    <svg aria-hidden viewBox="0 0 24 24" className="size-5 fill-current">
       <path d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10.1 10.1 0 0 0 4.65 1.12h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2Zm5.76 13.92c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.42-.14-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.2-1.16-1.54-1.16-2.94 0-1.4.73-2.08 1-2.37.24-.26.64-.38 1.02-.38.12 0 .23 0 .33.01.3.01.45.03.65.5.24.58.82 2 .89 2.15.07.14.12.32.02.51-.1.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.28.3-.12.57.16.26.7 1.16 1.51 1.88 1.04.92 1.91 1.21 2.18 1.35.27.14.43.12.59-.07.16-.2.68-.79.86-1.06.18-.26.36-.22.6-.13.24.08 1.54.73 1.8.86.27.14.44.2.51.31.06.12.06.67-.18 1.35Z" />
     </svg>
   );
