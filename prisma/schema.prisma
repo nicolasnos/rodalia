@@ -32,6 +32,7 @@ enum SellerPlan {
 enum VehicleType {
   CAR
   MOTORCYCLE
+  CAMIONETA
 }
 
 enum VehicleCondition {
@@ -216,6 +217,7 @@ model Vehicle {
   isNegotiable         Boolean               @default(false)
   acceptsTrade         Boolean               @default(false)
   features             String[]              @default([])
+  relevantLinks        String[]              @default([])
   photos               VehiclePhoto[]
   externalLinks        VehicleExternalLink[]
   sales                Sale[]                @relation("VehicleSales")

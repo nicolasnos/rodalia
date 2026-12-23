@@ -21,6 +21,7 @@
 
 # production
 /build
+/public/uploads/
 
 # generated database client
 /generated/prisma
