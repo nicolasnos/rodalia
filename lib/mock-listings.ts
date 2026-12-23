@@ -4,7 +4,7 @@ export const activeVehicleListings: VehicleListing[] = [
   {
     id: "mazda-3-touring-2019",
     status: "disponible",
-    photoLabel: "FOTO 1 de 6",
+    photoAlt: "Mazda 3 Touring 2019",
     price: "$ 58.900.000",
     title: "Mazda 3 Touring 2019",
     specs: "62.000 km · Automática · Gasolina · Bogotá",
