@@ -117,6 +117,7 @@ model City {
   neighborhoods Neighborhood[]
   sellers       Seller[]
   vehicles      Vehicle[]
+  plateVehicles Vehicle[]      @relation("VehiclePlateCity")
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
 
@@ -184,6 +185,8 @@ model Vehicle {
   cityId               String                @db.Uuid
   neighborhood         Neighborhood?         @relation(fields: [neighborhoodId], references: [id], onDelete: Restrict)
   neighborhoodId       String?               @db.Uuid
+  plateCity             City?                 @relation("VehiclePlateCity", fields: [plateCityId], references: [id], onDelete: Restrict)
+  plateCityId           String?               @db.Uuid
   slug                 String                @unique @db.VarChar(180)
   status               VehicleStatus         @default(DRAFT)
   vehicleType          VehicleType
@@ -229,6 +232,7 @@ model Vehicle {
   @@index([sellerId, status])
   @@index([cityId, status])
   @@index([neighborhoodId, status])
+  @@index([plateCityId])
   @@index([make, model, year])
   @@index([vehicleType, status])
   @@index([status, price])
@@ -238,15 +242,21 @@ model Vehicle {
 }
 
 model VehiclePhoto {
-  id        String   @id @default(uuid()) @db.Uuid
-  vehicle   Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
-  vehicleId String   @db.Uuid
-  url       String
-  altText   String?  @db.VarChar(180)
-  sortOrder Int      @default(0)
-  isPrimary Boolean  @default(false)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          String   @id @default(uuid()) @db.Uuid
+  vehicle     Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  vehicleId   String   @db.Uuid
+  /// Legacy local/HTTPS source. New uploads use objectKey.
+  url         String?
+  objectKey   String?  @unique @db.VarChar(300)
+  contentType String?  @db.VarChar(80)
+  byteSize    Int?
+  width       Int?
+  height      Int?
+  altText     String?  @db.VarChar(180)
+  sortOrder   Int      @default(0)
+  isPrimary   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@unique([vehicleId, sortOrder])
   @@unique([vehicleId, url])
@@ -257,7 +267,7 @@ model Marketplace {
   id         String                @id @default(uuid()) @db.Uuid
   slug       String                @unique @db.VarChar(50)
   name       String                @db.VarChar(100)
-  baseUrl    String
+  baseUrl    String?
   urlPattern String
   isActive   Boolean               @default(true)
   links      VehicleExternalLink[]

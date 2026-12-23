@@ -69,6 +69,27 @@ try {
   }
 
   await client.query(`
+    INSERT INTO "Marketplace" (
+      "id", "slug", "name", "baseUrl", "urlPattern", "updatedAt"
+    )
+    VALUES (
+      '00000000-0000-4000-8000-000000000001',
+      'other-site',
+      'Otro sitio',
+      NULL,
+      '^https://',
+      CURRENT_TIMESTAMP
+    )
+    ON CONFLICT ("slug") DO UPDATE
+    SET
+      "name" = EXCLUDED."name",
+      "baseUrl" = EXCLUDED."baseUrl",
+      "urlPattern" = EXCLUDED."urlPattern",
+      "isActive" = true,
+      "updatedAt" = CURRENT_TIMESTAMP
+  `);
+
+  await client.query(`
     INSERT INTO "PlatformSettings" ("id", "updatedAt")
     VALUES ('default', CURRENT_TIMESTAMP)
     ON CONFLICT ("id") DO NOTHING

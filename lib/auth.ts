@@ -23,9 +23,13 @@ export const getCurrentSeller = cache(async () => {
       email: true,
       seller: {
         select: {
+          id: true,
+          status: true,
           displayName: true,
           whatsapp: true,
           type: true,
+          cityId: true,
+          neighborhoodId: true,
           city: {
             select: {
               name: true,
