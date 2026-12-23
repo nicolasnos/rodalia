@@ -2,6 +2,14 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+Copy `.env.example` to `.env`, configure `DATABASE_URL` and generate a
+`SESSION_SECRET` of at least 32 characters. Then load the Colombia location
+catalog:
+
+```bash
+pnpm prisma db seed --config prisma7.config.ts
+```
+
 First, run the development server:
 
 ```bash

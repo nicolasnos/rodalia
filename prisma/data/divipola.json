@@ -1,0 +1,5749 @@
+{
+  "attribution": "DANE DIVIPOLA, distributed by Open Admin Data under CC-BY-4.0 (https://github.com/open-admin-data/colombia-administrative-divisions)",
+  "departments": [
+    {
+      "daneCode": "05",
+      "name": "Antioquia"
+    },
+    {
+      "daneCode": "08",
+      "name": "Atlántico"
+    },
+    {
+      "daneCode": "11",
+      "name": "Bogotá, D.C."
+    },
+    {
+      "daneCode": "13",
+      "name": "Bolívar"
+    },
+    {
+      "daneCode": "15",
+      "name": "Boyacá"
+    },
+    {
+      "daneCode": "17",
+      "name": "Caldas"
+    },
+    {
+      "daneCode": "18",
+      "name": "Caquetá"
+    },
+    {
+      "daneCode": "19",
+      "name": "Cauca"
+    },
+    {
+      "daneCode": "20",
+      "name": "Cesar"
+    },
+    {
+      "daneCode": "23",
+      "name": "Córdoba"
+    },
+    {
+      "daneCode": "25",
+      "name": "Cundinamarca"
+    },
+    {
+      "daneCode": "27",
+      "name": "Chocó"
+    },
+    {
+      "daneCode": "41",
+      "name": "Huila"
+    },
+    {
+      "daneCode": "44",
+      "name": "La Guajira"
+    },
+    {
+      "daneCode": "47",
+      "name": "Magdalena"
+    },
+    {
+      "daneCode": "50",
+      "name": "Meta"
+    },
+    {
+      "daneCode": "52",
+      "name": "Nariño"
+    },
+    {
+      "daneCode": "54",
+      "name": "Norte de Santander"
+    },
+    {
+      "daneCode": "63",
+      "name": "Quindio"
+    },
+    {
+      "daneCode": "66",
+      "name": "Risaralda"
+    },
+    {
+      "daneCode": "68",
+      "name": "Santander"
+    },
+    {
+      "daneCode": "70",
+      "name": "Sucre"
+    },
+    {
+      "daneCode": "73",
+      "name": "Tolima"
+    },
+    {
+      "daneCode": "76",
+      "name": "Valle del Cauca"
+    },
+    {
+      "daneCode": "81",
+      "name": "Arauca"
+    },
+    {
+      "daneCode": "85",
+      "name": "Casanare"
+    },
+    {
+      "daneCode": "86",
+      "name": "Putumayo"
+    },
+    {
+      "daneCode": "88",
+      "name": "Archipiélago de San Andrés, Providencia y Santa Catalina"
+    },
+    {
+      "daneCode": "91",
+      "name": "Amazonas"
+    },
+    {
+      "daneCode": "94",
+      "name": "Guainía"
+    },
+    {
+      "daneCode": "95",
+      "name": "Guaviare"
+    },
+    {
+      "daneCode": "97",
+      "name": "Vaupés"
+    },
+    {
+      "daneCode": "99",
+      "name": "Vichada"
+    }
+  ],
+  "cities": [
+    {
+      "daneCode": "05002",
+      "name": "Abejorral",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "54003",
+      "name": "Ábrego",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "05004",
+      "name": "Abriaquí",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "50006",
+      "name": "Acacías",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "27006",
+      "name": "Acandí",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "41006",
+      "name": "Acevedo",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "13006",
+      "name": "Achí",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "41013",
+      "name": "Agrado",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "25001",
+      "name": "Agua de Dios",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "20011",
+      "name": "Aguachica",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "68013",
+      "name": "Aguada",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "17013",
+      "name": "Aguadas",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "85010",
+      "name": "Aguazul",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "20013",
+      "name": "Agustín Codazzi",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "41016",
+      "name": "Aipe",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "25019",
+      "name": "Albán",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "52019",
+      "name": "Albán",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "18029",
+      "name": "Albania",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "44035",
+      "name": "Albania",
+      "departmentDaneCode": "44"
+    },
+    {
+      "daneCode": "68020",
+      "name": "Albania",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "76020",
+      "name": "Alcalá",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "52022",
+      "name": "Aldana",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "05021",
+      "name": "Alejandría",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "47030",
+      "name": "Algarrobo",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "41020",
+      "name": "Algeciras",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "19022",
+      "name": "Almaguer",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "15022",
+      "name": "Almeida",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "73024",
+      "name": "Alpujarra",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "41026",
+      "name": "Altamira",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "27025",
+      "name": "Alto Baudó",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "13030",
+      "name": "Altos del Rosario",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "73026",
+      "name": "Alvarado",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "05030",
+      "name": "Amagá",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "05031",
+      "name": "Amalfi",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "73030",
+      "name": "Ambalema",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "25035",
+      "name": "Anapoima",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "52036",
+      "name": "Ancuya",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "76036",
+      "name": "Andalucía",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "05034",
+      "name": "Andes",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "05036",
+      "name": "Angelópolis",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "05038",
+      "name": "Angostura",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "25040",
+      "name": "Anolaima",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "05040",
+      "name": "Anorí",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "17042",
+      "name": "Anserma",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "76041",
+      "name": "Ansermanuevo",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "05044",
+      "name": "Anzá",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "73043",
+      "name": "Anzoátegui",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "05045",
+      "name": "Apartadó",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "66045",
+      "name": "Apía",
+      "departmentDaneCode": "66"
+    },
+    {
+      "daneCode": "25599",
+      "name": "Apulo",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15047",
+      "name": "Aquitania",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "47053",
+      "name": "Aracataca",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "17050",
+      "name": "Aranzazu",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "68051",
+      "name": "Aratoca",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "81001",
+      "name": "Arauca",
+      "departmentDaneCode": "81"
+    },
+    {
+      "daneCode": "81065",
+      "name": "Arauquita",
+      "departmentDaneCode": "81"
+    },
+    {
+      "daneCode": "25053",
+      "name": "Arbeláez",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "52051",
+      "name": "Arboleda",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "54051",
+      "name": "Arboledas",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "05051",
+      "name": "Arboletes",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15051",
+      "name": "Arcabuco",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "13042",
+      "name": "Arenal",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "05055",
+      "name": "Argelia",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "19050",
+      "name": "Argelia",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "76054",
+      "name": "Argelia",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "47058",
+      "name": "Ariguaní",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "13052",
+      "name": "Arjona",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "05059",
+      "name": "Armenia",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "63001",
+      "name": "Armenia",
+      "departmentDaneCode": "63"
+    },
+    {
+      "daneCode": "73055",
+      "name": "Armero",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "13062",
+      "name": "Arroyohondo",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "20032",
+      "name": "Astrea",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "73067",
+      "name": "Ataco",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "27050",
+      "name": "Atrato",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "23068",
+      "name": "Ayapel",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "27073",
+      "name": "Bagadó",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "27075",
+      "name": "Bahía Solano",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "27077",
+      "name": "Bajo Baudó",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "19075",
+      "name": "Balboa",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "66075",
+      "name": "Balboa",
+      "departmentDaneCode": "66"
+    },
+    {
+      "daneCode": "08078",
+      "name": "Baranoa",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "41078",
+      "name": "Baraya",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "52079",
+      "name": "Barbacoas",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "05079",
+      "name": "Barbosa",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "68077",
+      "name": "Barbosa",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "68079",
+      "name": "Barichara",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "50110",
+      "name": "Barranca de Upía",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "68081",
+      "name": "Barrancabermeja",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "44078",
+      "name": "Barrancas",
+      "departmentDaneCode": "44"
+    },
+    {
+      "daneCode": "13074",
+      "name": "Barranco de Loba",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "94343",
+      "name": "Barrancominas",
+      "departmentDaneCode": "94"
+    },
+    {
+      "daneCode": "08001",
+      "name": "Barranquilla",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "20045",
+      "name": "Becerril",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "17088",
+      "name": "Belalcázar",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "15087",
+      "name": "Belén",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "52083",
+      "name": "Belén",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "18094",
+      "name": "Belén de los Andaquíes",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "66088",
+      "name": "Belén de Umbría",
+      "departmentDaneCode": "66"
+    },
+    {
+      "daneCode": "05088",
+      "name": "Bello",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "05086",
+      "name": "Belmira",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "25086",
+      "name": "Beltrán",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15090",
+      "name": "Berbeo",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "05091",
+      "name": "Betania",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15092",
+      "name": "Betéitiva",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "05093",
+      "name": "Betulia",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "68092",
+      "name": "Betulia",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "25095",
+      "name": "Bituima",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15097",
+      "name": "Boavita",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "54099",
+      "name": "Bochalema",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "11001",
+      "name": "Bogotá, D.C.",
+      "departmentDaneCode": "11"
+    },
+    {
+      "daneCode": "25099",
+      "name": "Bojacá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "27099",
+      "name": "Bojayá",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "19100",
+      "name": "Bolívar",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "68101",
+      "name": "Bolívar",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "76100",
+      "name": "Bolívar",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "20060",
+      "name": "Bosconia",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "15104",
+      "name": "Boyacá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "05107",
+      "name": "Briceño",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15106",
+      "name": "Briceño",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "68001",
+      "name": "Bucaramanga",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "54109",
+      "name": "Bucarasica",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "76109",
+      "name": "Buenaventura",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "15109",
+      "name": "Buenavista",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "23079",
+      "name": "Buenavista",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "63111",
+      "name": "Buenavista",
+      "departmentDaneCode": "63"
+    },
+    {
+      "daneCode": "70110",
+      "name": "Buenavista",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "19110",
+      "name": "Buenos Aires",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "52110",
+      "name": "Buesaco",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "76113",
+      "name": "Bugalagrande",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "05113",
+      "name": "Buriticá",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15114",
+      "name": "Busbanzá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25120",
+      "name": "Cabrera",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "68121",
+      "name": "Cabrera",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "50124",
+      "name": "Cabuyaro",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "94886",
+      "name": "Cacahual",
+      "departmentDaneCode": "94"
+    },
+    {
+      "daneCode": "05120",
+      "name": "Cáceres",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "25123",
+      "name": "Cachipay",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "54128",
+      "name": "Cáchira",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "54125",
+      "name": "Cácota",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "05125",
+      "name": "Caicedo",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "76122",
+      "name": "Caicedonia",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "70124",
+      "name": "Caimito",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "73124",
+      "name": "Cajamarca",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "19130",
+      "name": "Cajibío",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "25126",
+      "name": "Cajicá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "13140",
+      "name": "Calamar",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "95015",
+      "name": "Calamar",
+      "departmentDaneCode": "95"
+    },
+    {
+      "daneCode": "63130",
+      "name": "Calarcá",
+      "departmentDaneCode": "63"
+    },
+    {
+      "daneCode": "05129",
+      "name": "Caldas",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15131",
+      "name": "Caldas",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "19137",
+      "name": "Caldono",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "76001",
+      "name": "Cali",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "68132",
+      "name": "California",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "76126",
+      "name": "Calima",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "19142",
+      "name": "Caloto",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "05134",
+      "name": "Campamento",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "08137",
+      "name": "Campo de la Cruz",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "41132",
+      "name": "Campoalegre",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "15135",
+      "name": "Campohermoso",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "23090",
+      "name": "Canalete",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "05138",
+      "name": "Cañasgordas",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "08141",
+      "name": "Candelaria",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "76130",
+      "name": "Candelaria",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "13160",
+      "name": "Cantagallo",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "25148",
+      "name": "Caparrapí",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "68147",
+      "name": "Capitanejo",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "25151",
+      "name": "Cáqueza",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "05142",
+      "name": "Caracolí",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "05145",
+      "name": "Caramanta",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "68152",
+      "name": "Carcasí",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "05147",
+      "name": "Carepa",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "73148",
+      "name": "Carmen de Apicalá",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "25154",
+      "name": "Carmen de Carupa",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "27150",
+      "name": "Carmen del Darién",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "05150",
+      "name": "Carolina",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "13001",
+      "name": "Cartagena de Indias",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "18150",
+      "name": "Cartagena del Chairá",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "76147",
+      "name": "Cartago",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "97161",
+      "name": "Carurú",
+      "departmentDaneCode": "97"
+    },
+    {
+      "daneCode": "73152",
+      "name": "Casabianca",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "50150",
+      "name": "Castilla la Nueva",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "05154",
+      "name": "Caucasia",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "68160",
+      "name": "Cepitá",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "23162",
+      "name": "Cereté",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "15162",
+      "name": "Cerinza",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "68162",
+      "name": "Cerrito",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "47161",
+      "name": "Cerro de San Antonio",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "27160",
+      "name": "Cértegui",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "52240",
+      "name": "Chachagüí",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "25168",
+      "name": "Chaguaní",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "70230",
+      "name": "Chalán",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "85015",
+      "name": "Chámeza",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "73168",
+      "name": "Chaparral",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "68167",
+      "name": "Charalá",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "68169",
+      "name": "Charta",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "25175",
+      "name": "Chía",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "05172",
+      "name": "Chigorodó",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "68176",
+      "name": "Chima",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "23168",
+      "name": "Chimá",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "20175",
+      "name": "Chimichagua",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "54172",
+      "name": "Chinácota",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "15172",
+      "name": "Chinavita",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "17174",
+      "name": "Chinchiná",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "23182",
+      "name": "Chinú",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "25178",
+      "name": "Chipaque",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "68179",
+      "name": "Chipatá",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "15176",
+      "name": "Chiquinquirá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15232",
+      "name": "Chíquiza",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "20178",
+      "name": "Chiriguaná",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "15180",
+      "name": "Chiscas",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15183",
+      "name": "Chita",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "54174",
+      "name": "Chitagá",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "15185",
+      "name": "Chitaraque",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15187",
+      "name": "Chivatá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "47170",
+      "name": "Chivolo",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "15236",
+      "name": "Chivor",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25181",
+      "name": "Choachí",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25183",
+      "name": "Chocontá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "13188",
+      "name": "Cicuco",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "47189",
+      "name": "Ciénaga",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "23189",
+      "name": "Ciénaga de Oro",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "15189",
+      "name": "Ciénega",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "68190",
+      "name": "Cimitarra",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "63190",
+      "name": "Circasia",
+      "departmentDaneCode": "63"
+    },
+    {
+      "daneCode": "05190",
+      "name": "Cisneros",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "05101",
+      "name": "Ciudad Bolívar",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "13222",
+      "name": "Clemencia",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "05197",
+      "name": "Cocorná",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "73200",
+      "name": "Coello",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "25200",
+      "name": "Cogua",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "41206",
+      "name": "Colombia",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "52203",
+      "name": "Colón",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "86219",
+      "name": "Colón",
+      "departmentDaneCode": "86"
+    },
+    {
+      "daneCode": "70204",
+      "name": "Colosó",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "15204",
+      "name": "Cómbita",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "05206",
+      "name": "Concepción",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "68207",
+      "name": "Concepción",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "05209",
+      "name": "Concordia",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "47205",
+      "name": "Concordia",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "27205",
+      "name": "Condoto",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "68209",
+      "name": "Confines",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "52207",
+      "name": "Consacá",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "52210",
+      "name": "Contadero",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "68211",
+      "name": "Contratación",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "54206",
+      "name": "Convención",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "05212",
+      "name": "Copacabana",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15212",
+      "name": "Coper",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "13212",
+      "name": "Córdoba",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "52215",
+      "name": "Córdoba",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "63212",
+      "name": "Córdoba",
+      "departmentDaneCode": "63"
+    },
+    {
+      "daneCode": "19212",
+      "name": "Corinto",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "68217",
+      "name": "Coromoro",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "70215",
+      "name": "Corozal",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "15215",
+      "name": "Corrales",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25214",
+      "name": "Cota",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "23300",
+      "name": "Cotorra",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "15218",
+      "name": "Covarachía",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "70221",
+      "name": "Coveñas",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "73217",
+      "name": "Coyaima",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "81220",
+      "name": "Cravo Norte",
+      "departmentDaneCode": "81"
+    },
+    {
+      "daneCode": "52224",
+      "name": "Cuaspud Carlosama",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "15223",
+      "name": "Cubará",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "50223",
+      "name": "Cubarral",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "15224",
+      "name": "Cucaita",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25224",
+      "name": "Cucunubá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "54223",
+      "name": "Cucutilla",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "15226",
+      "name": "Cuítiva",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "50226",
+      "name": "Cumaral",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "99773",
+      "name": "Cumaribo",
+      "departmentDaneCode": "99"
+    },
+    {
+      "daneCode": "52227",
+      "name": "Cumbal",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "52233",
+      "name": "Cumbitara",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "73226",
+      "name": "Cunday",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "18205",
+      "name": "Curillo",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "68229",
+      "name": "Curití",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "20228",
+      "name": "Curumaní",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "05234",
+      "name": "Dabeiba",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "76233",
+      "name": "Dagua",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "44090",
+      "name": "Dibulla",
+      "departmentDaneCode": "44"
+    },
+    {
+      "daneCode": "44098",
+      "name": "Distracción",
+      "departmentDaneCode": "44"
+    },
+    {
+      "daneCode": "73236",
+      "name": "Dolores",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "05237",
+      "name": "Donmatías",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "66170",
+      "name": "Dosquebradas",
+      "departmentDaneCode": "66"
+    },
+    {
+      "daneCode": "15238",
+      "name": "Duitama",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "54239",
+      "name": "Durania",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "05240",
+      "name": "Ebéjico",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "76243",
+      "name": "El Águila",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "05250",
+      "name": "El Bagre",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "47245",
+      "name": "El Banco",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "76246",
+      "name": "El Cairo",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "50245",
+      "name": "El Calvario",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "27135",
+      "name": "El Cantón del San Pablo",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "54245",
+      "name": "El Carmen",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "27245",
+      "name": "El Carmen de Atrato",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "13244",
+      "name": "El Carmen de Bolívar",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "68235",
+      "name": "El Carmen de Chucuri",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "05148",
+      "name": "El Carmen de Viboral",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "50251",
+      "name": "El Castillo",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "76248",
+      "name": "El Cerrito",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "52250",
+      "name": "El Charco",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "15244",
+      "name": "El Cocuy",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25245",
+      "name": "El Colegio",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "20238",
+      "name": "El Copey",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "18247",
+      "name": "El Doncello",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "50270",
+      "name": "El Dorado",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "76250",
+      "name": "El Dovio",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "91263",
+      "name": "El Encanto",
+      "departmentDaneCode": "91"
+    },
+    {
+      "daneCode": "15248",
+      "name": "El Espino",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "68245",
+      "name": "El Guacamayo",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "13248",
+      "name": "El Guamo",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "27250",
+      "name": "El Litoral del San Juan",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "44110",
+      "name": "El Molino",
+      "departmentDaneCode": "44"
+    },
+    {
+      "daneCode": "20250",
+      "name": "El Paso",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "18256",
+      "name": "El Paujíl",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "52254",
+      "name": "El Peñol",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "13268",
+      "name": "El Peñón",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "25258",
+      "name": "El Peñón",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "68250",
+      "name": "El Peñón",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "47258",
+      "name": "El Piñón",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "68255",
+      "name": "El Playón",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "47268",
+      "name": "El Retén",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "95025",
+      "name": "El Retorno",
+      "departmentDaneCode": "95"
+    },
+    {
+      "daneCode": "70233",
+      "name": "El Roble",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "25260",
+      "name": "El Rosal",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "52256",
+      "name": "El Rosario",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "05697",
+      "name": "El Santuario",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "52258",
+      "name": "El Tablón de Gómez",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "19256",
+      "name": "El Tambo",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "52260",
+      "name": "El Tambo",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "54250",
+      "name": "El Tarra",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "54261",
+      "name": "El Zulia",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "41244",
+      "name": "Elías",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "68264",
+      "name": "Encino",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "68266",
+      "name": "Enciso",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "05264",
+      "name": "Entrerríos",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "05266",
+      "name": "Envigado",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "73268",
+      "name": "Espinal",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "25269",
+      "name": "Facatativá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "73270",
+      "name": "Falan",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "17272",
+      "name": "Filadelfia",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "63272",
+      "name": "Filandia",
+      "departmentDaneCode": "63"
+    },
+    {
+      "daneCode": "15272",
+      "name": "Firavitoba",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "73275",
+      "name": "Flandes",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "18001",
+      "name": "Florencia",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "19290",
+      "name": "Florencia",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "15276",
+      "name": "Floresta",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "68271",
+      "name": "Florián",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "76275",
+      "name": "Florida",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "68276",
+      "name": "Floridablanca",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "25279",
+      "name": "Fómeque",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "44279",
+      "name": "Fonseca",
+      "departmentDaneCode": "44"
+    },
+    {
+      "daneCode": "81300",
+      "name": "Fortul",
+      "departmentDaneCode": "81"
+    },
+    {
+      "daneCode": "25281",
+      "name": "Fosca",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "52520",
+      "name": "Francisco Pizarro",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "05282",
+      "name": "Fredonia",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "73283",
+      "name": "Fresno",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "05284",
+      "name": "Frontino",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "50287",
+      "name": "Fuente de Oro",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "47288",
+      "name": "Fundación",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "52287",
+      "name": "Funes",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "25286",
+      "name": "Funza",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25288",
+      "name": "Fúquene",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25290",
+      "name": "Fusagasugá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25293",
+      "name": "Gachalá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25295",
+      "name": "Gachancipá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15293",
+      "name": "Gachantivá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25297",
+      "name": "Gachetá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "68296",
+      "name": "Galán",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "08296",
+      "name": "Galapa",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "70235",
+      "name": "Galeras",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "25299",
+      "name": "Gama",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "20295",
+      "name": "Gamarra",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "68298",
+      "name": "Gámbita",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "15296",
+      "name": "Gámeza",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15299",
+      "name": "Garagoa",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "41298",
+      "name": "Garzón",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "63302",
+      "name": "Génova",
+      "departmentDaneCode": "63"
+    },
+    {
+      "daneCode": "41306",
+      "name": "Gigante",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "76306",
+      "name": "Ginebra",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "05306",
+      "name": "Giraldo",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "25307",
+      "name": "Girardot",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "05308",
+      "name": "Girardota",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "68307",
+      "name": "Girón",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "05310",
+      "name": "Gómez Plata",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "20310",
+      "name": "González",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "54313",
+      "name": "Gramalote",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "05313",
+      "name": "Granada",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "25312",
+      "name": "Granada",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "50313",
+      "name": "Granada",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "68318",
+      "name": "Guaca",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "15317",
+      "name": "Guacamayas",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "76318",
+      "name": "Guacarí",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "19300",
+      "name": "Guachené",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "25317",
+      "name": "Guachetá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "52317",
+      "name": "Guachucal",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "76111",
+      "name": "Guadalajara de Buga",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "05315",
+      "name": "Guadalupe",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "41319",
+      "name": "Guadalupe",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "68320",
+      "name": "Guadalupe",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "25320",
+      "name": "Guaduas",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "52320",
+      "name": "Guaitarilla",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "52323",
+      "name": "Gualmatán",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "47318",
+      "name": "Guamal",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "50318",
+      "name": "Guamal",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "73319",
+      "name": "Guamo",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "19318",
+      "name": "Guapi",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "68322",
+      "name": "Guapotá",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "70265",
+      "name": "Guaranda",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "05318",
+      "name": "Guarne",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "25322",
+      "name": "Guasca",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "05321",
+      "name": "Guatapé",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "25324",
+      "name": "Guataquí",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25326",
+      "name": "Guatavita",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15322",
+      "name": "Guateque",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "66318",
+      "name": "Guática",
+      "departmentDaneCode": "66"
+    },
+    {
+      "daneCode": "68324",
+      "name": "Guavatá",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "25328",
+      "name": "Guayabal de Síquima",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25335",
+      "name": "Guayabetal",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15325",
+      "name": "Guayatá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "68327",
+      "name": "Güepsa",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "15332",
+      "name": "Güicán de la Sierra",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25339",
+      "name": "Gutiérrez",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "54344",
+      "name": "Hacarí",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "13300",
+      "name": "Hatillo de Loba",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "68344",
+      "name": "Hato",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "85125",
+      "name": "Hato Corozal",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "44378",
+      "name": "Hatonuevo",
+      "departmentDaneCode": "44"
+    },
+    {
+      "daneCode": "05347",
+      "name": "Heliconia",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "54347",
+      "name": "Herrán",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "73347",
+      "name": "Herveo",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "05353",
+      "name": "Hispania",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "41349",
+      "name": "Hobo",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "73349",
+      "name": "Honda",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "73001",
+      "name": "Ibagué",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "73352",
+      "name": "Icononzo",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "52352",
+      "name": "Iles",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "52354",
+      "name": "Imués",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "94001",
+      "name": "Inírida",
+      "departmentDaneCode": "94"
+    },
+    {
+      "daneCode": "19355",
+      "name": "Inzá",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "52356",
+      "name": "Ipiales",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "41357",
+      "name": "Íquira",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "41359",
+      "name": "Isnos",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "27361",
+      "name": "Istmina",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "05360",
+      "name": "Itagüí",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "05361",
+      "name": "Ituango",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15362",
+      "name": "Iza",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "19364",
+      "name": "Jambaló",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "76364",
+      "name": "Jamundí",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "05364",
+      "name": "Jardín",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15367",
+      "name": "Jenesano",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "05368",
+      "name": "Jericó",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15368",
+      "name": "Jericó",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25368",
+      "name": "Jerusalén",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "68368",
+      "name": "Jesús María",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "68370",
+      "name": "Jordán",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "08372",
+      "name": "Juan de Acosta",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "25372",
+      "name": "Junín",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "27372",
+      "name": "Juradó",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "23350",
+      "name": "La Apartada",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "41378",
+      "name": "La Argentina",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "68377",
+      "name": "La Belleza",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "25377",
+      "name": "La Calera",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15380",
+      "name": "La Capilla",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "05376",
+      "name": "La Ceja",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "66383",
+      "name": "La Celia",
+      "departmentDaneCode": "66"
+    },
+    {
+      "daneCode": "91405",
+      "name": "La Chorrera",
+      "departmentDaneCode": "91"
+    },
+    {
+      "daneCode": "52378",
+      "name": "La Cruz",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "76377",
+      "name": "La Cumbre",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "17380",
+      "name": "La Dorada",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "54385",
+      "name": "La Esperanza",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "05380",
+      "name": "La Estrella",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "52381",
+      "name": "La Florida",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "20383",
+      "name": "La Gloria",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "94885",
+      "name": "La Guadalupe",
+      "departmentDaneCode": "94"
+    },
+    {
+      "daneCode": "20400",
+      "name": "La Jagua de Ibirico",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "44420",
+      "name": "La Jagua del Pilar",
+      "departmentDaneCode": "44"
+    },
+    {
+      "daneCode": "52385",
+      "name": "La Llanada",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "50350",
+      "name": "La Macarena",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "17388",
+      "name": "La Merced",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "25386",
+      "name": "La Mesa",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "18410",
+      "name": "La Montañita",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "25394",
+      "name": "La Palma",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "20621",
+      "name": "La Paz",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "68397",
+      "name": "La Paz",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "91407",
+      "name": "La Pedrera",
+      "departmentDaneCode": "91"
+    },
+    {
+      "daneCode": "25398",
+      "name": "La Peña",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "05390",
+      "name": "La Pintada",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "41396",
+      "name": "La Plata",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "54398",
+      "name": "La Playa",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "99524",
+      "name": "La Primavera",
+      "departmentDaneCode": "99"
+    },
+    {
+      "daneCode": "85136",
+      "name": "La Salina",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "19392",
+      "name": "La Sierra",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "63401",
+      "name": "La Tebaida",
+      "departmentDaneCode": "63"
+    },
+    {
+      "daneCode": "52390",
+      "name": "La Tola",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "05400",
+      "name": "La Unión",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "52399",
+      "name": "La Unión",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "70400",
+      "name": "La Unión",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "76400",
+      "name": "La Unión",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "15403",
+      "name": "La Uvita",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "19397",
+      "name": "La Vega",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "25402",
+      "name": "La Vega",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15401",
+      "name": "La Victoria",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "76403",
+      "name": "La Victoria",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "91430",
+      "name": "La Victoria",
+      "departmentDaneCode": "91"
+    },
+    {
+      "daneCode": "66400",
+      "name": "La Virginia",
+      "departmentDaneCode": "66"
+    },
+    {
+      "daneCode": "54377",
+      "name": "Labateca",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "15377",
+      "name": "Labranzagrande",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "68385",
+      "name": "Landázuri",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "68406",
+      "name": "Lebrija",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "52405",
+      "name": "Leiva",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "50400",
+      "name": "Lejanías",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "25407",
+      "name": "Lenguazaque",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "73408",
+      "name": "Lérida",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "91001",
+      "name": "Leticia",
+      "departmentDaneCode": "91"
+    },
+    {
+      "daneCode": "73411",
+      "name": "Líbano",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "05411",
+      "name": "Liborina",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "52411",
+      "name": "Linares",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "27413",
+      "name": "Lloró",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "19418",
+      "name": "López de Micay",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "23417",
+      "name": "Lorica",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "52418",
+      "name": "Los Andes",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "23419",
+      "name": "Los Córdobas",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "70418",
+      "name": "Los Palmitos",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "54405",
+      "name": "Los Patios",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "68418",
+      "name": "Los Santos",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "54418",
+      "name": "Lourdes",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "08421",
+      "name": "Luruaco",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "15425",
+      "name": "Macanal",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "68425",
+      "name": "Macaravita",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "05425",
+      "name": "Maceo",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "25426",
+      "name": "Machetá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25430",
+      "name": "Madrid",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "13430",
+      "name": "Magangué",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "52427",
+      "name": "Magüí",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "13433",
+      "name": "Mahates",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "44430",
+      "name": "Maicao",
+      "departmentDaneCode": "44"
+    },
+    {
+      "daneCode": "70429",
+      "name": "Majagual",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "68432",
+      "name": "Málaga",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "08433",
+      "name": "Malambo",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "52435",
+      "name": "Mallama",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "08436",
+      "name": "Manatí",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "44560",
+      "name": "Manaure",
+      "departmentDaneCode": "44"
+    },
+    {
+      "daneCode": "20443",
+      "name": "Manaure Balcón del Cesar",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "85139",
+      "name": "Maní",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "17001",
+      "name": "Manizales",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "25436",
+      "name": "Manta",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "17433",
+      "name": "Manzanares",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "50325",
+      "name": "Mapiripán",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "94663",
+      "name": "Mapiripana",
+      "departmentDaneCode": "94"
+    },
+    {
+      "daneCode": "13440",
+      "name": "Margarita",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "13442",
+      "name": "María La Baja",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "05440",
+      "name": "Marinilla",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15442",
+      "name": "Maripí",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "17442",
+      "name": "Marmato",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "17444",
+      "name": "Marquetalia",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "66440",
+      "name": "Marsella",
+      "departmentDaneCode": "66"
+    },
+    {
+      "daneCode": "17446",
+      "name": "Marulanda",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "68444",
+      "name": "Matanza",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "05001",
+      "name": "Medellín",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "25438",
+      "name": "Medina",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "27425",
+      "name": "Medio Atrato",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "27430",
+      "name": "Medio Baudó",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "27450",
+      "name": "Medio San Juan",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "73449",
+      "name": "Melgar",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "19450",
+      "name": "Mercaderes",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "50330",
+      "name": "Mesetas",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "18460",
+      "name": "Milán",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "15455",
+      "name": "Miraflores",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "95200",
+      "name": "Miraflores",
+      "departmentDaneCode": "95"
+    },
+    {
+      "daneCode": "19455",
+      "name": "Miranda",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "91460",
+      "name": "Mirití - Paraná",
+      "departmentDaneCode": "91"
+    },
+    {
+      "daneCode": "66456",
+      "name": "Mistrató",
+      "departmentDaneCode": "66"
+    },
+    {
+      "daneCode": "97001",
+      "name": "Mitú",
+      "departmentDaneCode": "97"
+    },
+    {
+      "daneCode": "86001",
+      "name": "Mocoa",
+      "departmentDaneCode": "86"
+    },
+    {
+      "daneCode": "68464",
+      "name": "Mogotes",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "68468",
+      "name": "Molagavita",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "23464",
+      "name": "Momil",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "13468",
+      "name": "Mompós",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "15464",
+      "name": "Mongua",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15466",
+      "name": "Monguí",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15469",
+      "name": "Moniquirá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "23500",
+      "name": "Moñitos",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "05467",
+      "name": "Montebello",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "13458",
+      "name": "Montecristo",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "23466",
+      "name": "Montelíbano",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "63470",
+      "name": "Montenegro",
+      "departmentDaneCode": "63"
+    },
+    {
+      "daneCode": "23001",
+      "name": "Montería",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "85162",
+      "name": "Monterrey",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "13473",
+      "name": "Morales",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "19473",
+      "name": "Morales",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "18479",
+      "name": "Morelia",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "94888",
+      "name": "Morichal",
+      "departmentDaneCode": "94"
+    },
+    {
+      "daneCode": "70473",
+      "name": "Morroa",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "25473",
+      "name": "Mosquera",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "52473",
+      "name": "Mosquera",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "15476",
+      "name": "Motavita",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "73461",
+      "name": "Murillo",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "05475",
+      "name": "Murindó",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "05480",
+      "name": "Mutatá",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "54480",
+      "name": "Mutiscua",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "15480",
+      "name": "Muzo",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "05483",
+      "name": "Nariño",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "25483",
+      "name": "Nariño",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "52480",
+      "name": "Nariño",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "41483",
+      "name": "Nátaga",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "73483",
+      "name": "Natagaima",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "05495",
+      "name": "Nechí",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "05490",
+      "name": "Necoclí",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "17486",
+      "name": "Neira",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "41001",
+      "name": "Neiva",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "25486",
+      "name": "Nemocón",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25488",
+      "name": "Nilo",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25489",
+      "name": "Nimaima",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15491",
+      "name": "Nobsa",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25491",
+      "name": "Nocaima",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "17495",
+      "name": "Norcasia",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "13490",
+      "name": "Norosí",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "27491",
+      "name": "Nóvita",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "47460",
+      "name": "Nueva Granada",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "15494",
+      "name": "Nuevo Colón",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "85225",
+      "name": "Nunchía",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "27495",
+      "name": "Nuquí",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "76497",
+      "name": "Obando",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "68498",
+      "name": "Ocamonte",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "54498",
+      "name": "Ocaña",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "68500",
+      "name": "Oiba",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "15500",
+      "name": "Oicatá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "05501",
+      "name": "Olaya",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "52490",
+      "name": "Olaya Herrera",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "68502",
+      "name": "Onzaga",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "41503",
+      "name": "Oporapa",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "86320",
+      "name": "Orito",
+      "departmentDaneCode": "86"
+    },
+    {
+      "daneCode": "85230",
+      "name": "Orocué",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "73504",
+      "name": "Ortega",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "52506",
+      "name": "Ospina",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "15507",
+      "name": "Otanche",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "70508",
+      "name": "Ovejas",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "15511",
+      "name": "Pachavita",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25513",
+      "name": "Pacho",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "97511",
+      "name": "Pacoa",
+      "departmentDaneCode": "97"
+    },
+    {
+      "daneCode": "17513",
+      "name": "Pácora",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "19513",
+      "name": "Padilla",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "15514",
+      "name": "Páez",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "19517",
+      "name": "Páez",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "41518",
+      "name": "Paicol",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "20517",
+      "name": "Pailitas",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "25518",
+      "name": "Paime",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15516",
+      "name": "Paipa",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15518",
+      "name": "Pajarito",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "41524",
+      "name": "Palermo",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "17524",
+      "name": "Palestina",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "41530",
+      "name": "Palestina",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "68522",
+      "name": "Palmar",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "08520",
+      "name": "Palmar de Varela",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "68524",
+      "name": "Palmas del Socorro",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "76520",
+      "name": "Palmira",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "70523",
+      "name": "Palmito",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "73520",
+      "name": "Palocabildo",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "54518",
+      "name": "Pamplona",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "54520",
+      "name": "Pamplonita",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "94887",
+      "name": "Pana Pana",
+      "departmentDaneCode": "94"
+    },
+    {
+      "daneCode": "25524",
+      "name": "Pandi",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15522",
+      "name": "Panqueba",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "97777",
+      "name": "Papunahua",
+      "departmentDaneCode": "97"
+    },
+    {
+      "daneCode": "68533",
+      "name": "Páramo",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "25530",
+      "name": "Paratebueno",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25535",
+      "name": "Pasca",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "52001",
+      "name": "Pasto",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "19532",
+      "name": "Patía",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "15531",
+      "name": "Pauna",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15533",
+      "name": "Paya",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "85250",
+      "name": "Paz de Ariporo",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "15537",
+      "name": "Paz de Río",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "47541",
+      "name": "Pedraza",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "20550",
+      "name": "Pelaya",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "05541",
+      "name": "Peñol",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "17541",
+      "name": "Pensilvania",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "05543",
+      "name": "Peque",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "66001",
+      "name": "Pereira",
+      "departmentDaneCode": "66"
+    },
+    {
+      "daneCode": "15542",
+      "name": "Pesca",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "19533",
+      "name": "Piamonte",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "68547",
+      "name": "Piedecuesta",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "73547",
+      "name": "Piedras",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "19548",
+      "name": "Piendamó - Tunía",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "63548",
+      "name": "Pijao",
+      "departmentDaneCode": "63"
+    },
+    {
+      "daneCode": "47545",
+      "name": "Pijiño del Carmen",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "68549",
+      "name": "Pinchote",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "13549",
+      "name": "Pinillos",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "08549",
+      "name": "Piojó",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "15550",
+      "name": "Pisba",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "41548",
+      "name": "Pital",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "41551",
+      "name": "Pitalito",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "47551",
+      "name": "Pivijay",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "73555",
+      "name": "Planadas",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "23555",
+      "name": "Planeta Rica",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "47555",
+      "name": "Plato",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "52540",
+      "name": "Policarpa",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "08558",
+      "name": "Polonuevo",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "08560",
+      "name": "Ponedera",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "19001",
+      "name": "Popayán",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "85263",
+      "name": "Pore",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "52560",
+      "name": "Potosí",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "76563",
+      "name": "Pradera",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "73563",
+      "name": "Prado",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "52565",
+      "name": "Providencia",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "88564",
+      "name": "Providencia",
+      "departmentDaneCode": "88"
+    },
+    {
+      "daneCode": "20570",
+      "name": "Pueblo Bello",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "23570",
+      "name": "Pueblo Nuevo",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "66572",
+      "name": "Pueblo Rico",
+      "departmentDaneCode": "66"
+    },
+    {
+      "daneCode": "05576",
+      "name": "Pueblorrico",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "47570",
+      "name": "Puebloviejo",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "68572",
+      "name": "Puente Nacional",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "52573",
+      "name": "Puerres",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "91530",
+      "name": "Puerto Alegría",
+      "departmentDaneCode": "91"
+    },
+    {
+      "daneCode": "91536",
+      "name": "Puerto Arica",
+      "departmentDaneCode": "91"
+    },
+    {
+      "daneCode": "86568",
+      "name": "Puerto Asís",
+      "departmentDaneCode": "86"
+    },
+    {
+      "daneCode": "05579",
+      "name": "Puerto Berrío",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15572",
+      "name": "Puerto Boyacá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "86569",
+      "name": "Puerto Caicedo",
+      "departmentDaneCode": "86"
+    },
+    {
+      "daneCode": "99001",
+      "name": "Puerto Carreño",
+      "departmentDaneCode": "99"
+    },
+    {
+      "daneCode": "08573",
+      "name": "Puerto Colombia",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "94884",
+      "name": "Puerto Colombia",
+      "departmentDaneCode": "94"
+    },
+    {
+      "daneCode": "50450",
+      "name": "Puerto Concordia",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "23574",
+      "name": "Puerto Escondido",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "50568",
+      "name": "Puerto Gaitán",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "86571",
+      "name": "Puerto Guzmán",
+      "departmentDaneCode": "86"
+    },
+    {
+      "daneCode": "86573",
+      "name": "Puerto Leguízamo",
+      "departmentDaneCode": "86"
+    },
+    {
+      "daneCode": "23580",
+      "name": "Puerto Libertador",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "50577",
+      "name": "Puerto Lleras",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "50573",
+      "name": "Puerto López",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "05585",
+      "name": "Puerto Nare",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "91540",
+      "name": "Puerto Nariño",
+      "departmentDaneCode": "91"
+    },
+    {
+      "daneCode": "68573",
+      "name": "Puerto Parra",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "18592",
+      "name": "Puerto Rico",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "50590",
+      "name": "Puerto Rico",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "81591",
+      "name": "Puerto Rondón",
+      "departmentDaneCode": "81"
+    },
+    {
+      "daneCode": "25572",
+      "name": "Puerto Salgar",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "54553",
+      "name": "Puerto Santander",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "91669",
+      "name": "Puerto Santander",
+      "departmentDaneCode": "91"
+    },
+    {
+      "daneCode": "19573",
+      "name": "Puerto Tejada",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "05591",
+      "name": "Puerto Triunfo",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "68575",
+      "name": "Puerto Wilches",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "25580",
+      "name": "Pulí",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "52585",
+      "name": "Pupiales",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "19585",
+      "name": "Puracé",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "73585",
+      "name": "Purificación",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "23586",
+      "name": "Purísima de la Concepción",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "25592",
+      "name": "Quebradanegra",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25594",
+      "name": "Quetame",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "27001",
+      "name": "Quibdó",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "63594",
+      "name": "Quimbaya",
+      "departmentDaneCode": "63"
+    },
+    {
+      "daneCode": "66594",
+      "name": "Quinchía",
+      "departmentDaneCode": "66"
+    },
+    {
+      "daneCode": "15580",
+      "name": "Quípama",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25596",
+      "name": "Quipile",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "54599",
+      "name": "Ragonvalia",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "15599",
+      "name": "Ramiriquí",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15600",
+      "name": "Ráquira",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "85279",
+      "name": "Recetor",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "13580",
+      "name": "Regidor",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "05604",
+      "name": "Remedios",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "47605",
+      "name": "Remolino",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "08606",
+      "name": "Repelón",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "50606",
+      "name": "Restrepo",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "76606",
+      "name": "Restrepo",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "05607",
+      "name": "Retiro",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "25612",
+      "name": "Ricaurte",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "52612",
+      "name": "Ricaurte",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "20614",
+      "name": "Río de Oro",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "27580",
+      "name": "Río Iró",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "27600",
+      "name": "Río Quito",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "13600",
+      "name": "Río Viejo",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "73616",
+      "name": "Rioblanco",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "76616",
+      "name": "Riofrío",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "44001",
+      "name": "Riohacha",
+      "departmentDaneCode": "44"
+    },
+    {
+      "daneCode": "05615",
+      "name": "Rionegro",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "68615",
+      "name": "Rionegro",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "17614",
+      "name": "Riosucio",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "27615",
+      "name": "Riosucio",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "17616",
+      "name": "Risaralda",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "41615",
+      "name": "Rivera",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "52621",
+      "name": "Roberto Payán",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "76622",
+      "name": "Roldanillo",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "73622",
+      "name": "Roncesvalles",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "15621",
+      "name": "Rondón",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "19622",
+      "name": "Rosas",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "73624",
+      "name": "Rovira",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "68655",
+      "name": "Sabana de Torres",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "08634",
+      "name": "Sabanagrande",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "05628",
+      "name": "Sabanalarga",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "08638",
+      "name": "Sabanalarga",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "85300",
+      "name": "Sabanalarga",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "47660",
+      "name": "Sabanas de San Ángel",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "05631",
+      "name": "Sabaneta",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15632",
+      "name": "Saboyá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "85315",
+      "name": "Sácama",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "15638",
+      "name": "Sáchica",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "23660",
+      "name": "Sahagún",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "41660",
+      "name": "Saladoblanco",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "17653",
+      "name": "Salamina",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "47675",
+      "name": "Salamina",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "54660",
+      "name": "Salazar",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "73671",
+      "name": "Saldaña",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "63690",
+      "name": "Salento",
+      "departmentDaneCode": "63"
+    },
+    {
+      "daneCode": "05642",
+      "name": "Salgar",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15646",
+      "name": "Samacá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "17662",
+      "name": "Samaná",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "52678",
+      "name": "Samaniego",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "70670",
+      "name": "Sampués",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "41668",
+      "name": "San Agustín",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "20710",
+      "name": "San Alberto",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "68669",
+      "name": "San Andrés",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "88001",
+      "name": "San Andrés",
+      "departmentDaneCode": "88"
+    },
+    {
+      "daneCode": "05647",
+      "name": "San Andrés de Cuerquía",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "23670",
+      "name": "San Andrés de Sotavento",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "52835",
+      "name": "San Andrés de Tumaco",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "23672",
+      "name": "San Antero",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "73675",
+      "name": "San Antonio",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "25645",
+      "name": "San Antonio del Tequendama",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "68673",
+      "name": "San Benito",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "70678",
+      "name": "San Benito Abad",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "25649",
+      "name": "San Bernardo",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "52685",
+      "name": "San Bernardo",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "23675",
+      "name": "San Bernardo del Viento",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "54670",
+      "name": "San Calixto",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "05649",
+      "name": "San Carlos",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "23678",
+      "name": "San Carlos",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "50680",
+      "name": "San Carlos de Guaroa",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "25653",
+      "name": "San Cayetano",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "54673",
+      "name": "San Cayetano",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "13620",
+      "name": "San Cristóbal",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "20750",
+      "name": "San Diego",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "15660",
+      "name": "San Eduardo",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "13647",
+      "name": "San Estanislao",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "94883",
+      "name": "San Felipe",
+      "departmentDaneCode": "94"
+    },
+    {
+      "daneCode": "13650",
+      "name": "San Fernando",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "05652",
+      "name": "San Francisco",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "25658",
+      "name": "San Francisco",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "86755",
+      "name": "San Francisco",
+      "departmentDaneCode": "86"
+    },
+    {
+      "daneCode": "68679",
+      "name": "San Gil",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "13654",
+      "name": "San Jacinto",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "13655",
+      "name": "San Jacinto del Cauca",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "05656",
+      "name": "San Jerónimo",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "68682",
+      "name": "San Joaquín",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "17665",
+      "name": "San José",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "54001",
+      "name": "San José de Cúcuta",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "05658",
+      "name": "San José de la Montaña",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "68684",
+      "name": "San José de Miranda",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "15664",
+      "name": "San José de Pare",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "70823",
+      "name": "San José de Toluviejo",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "23682",
+      "name": "San José de Uré",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "18610",
+      "name": "San José del Fragua",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "95001",
+      "name": "San José del Guaviare",
+      "departmentDaneCode": "95"
+    },
+    {
+      "daneCode": "27660",
+      "name": "San José del Palmar",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "50683",
+      "name": "San Juan de Arama",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "70702",
+      "name": "San Juan de Betulia",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "25662",
+      "name": "San Juan de Rioseco",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "05659",
+      "name": "San Juan de Urabá",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "44650",
+      "name": "San Juan del Cesar",
+      "departmentDaneCode": "44"
+    },
+    {
+      "daneCode": "13657",
+      "name": "San Juan Nepomuceno",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "50686",
+      "name": "San Juanito",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "52687",
+      "name": "San Lorenzo",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "05660",
+      "name": "San Luis",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "73678",
+      "name": "San Luis",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "15667",
+      "name": "San Luis de Gaceno",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "85325",
+      "name": "San Luis de Palenque",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "70742",
+      "name": "San Luis de Sincé",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "70708",
+      "name": "San Marcos",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "20770",
+      "name": "San Martín",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "50689",
+      "name": "San Martín",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "13667",
+      "name": "San Martín de Loba",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "15673",
+      "name": "San Mateo",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "68686",
+      "name": "San Miguel",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "86757",
+      "name": "San Miguel",
+      "departmentDaneCode": "86"
+    },
+    {
+      "daneCode": "15676",
+      "name": "San Miguel de Sema",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "70713",
+      "name": "San Onofre",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "13670",
+      "name": "San Pablo",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "52693",
+      "name": "San Pablo",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "15681",
+      "name": "San Pablo de Borbur",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "70717",
+      "name": "San Pedro",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "76670",
+      "name": "San Pedro",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "52694",
+      "name": "San Pedro de Cartago",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "05664",
+      "name": "San Pedro de los Milagros",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "05665",
+      "name": "San Pedro de Urabá",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "23686",
+      "name": "San Pelayo",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "05667",
+      "name": "San Rafael",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "05670",
+      "name": "San Roque",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "19693",
+      "name": "San Sebastián",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "47692",
+      "name": "San Sebastián de Buenavista",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "73443",
+      "name": "San Sebastián de Mariquita",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "68689",
+      "name": "San Vicente de Chucurí",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "18753",
+      "name": "San Vicente del Caguán",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "05674",
+      "name": "San Vicente Ferrer",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "47703",
+      "name": "San Zenón",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "52683",
+      "name": "Sandoná",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "47707",
+      "name": "Santa Ana",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "05679",
+      "name": "Santa Bárbara",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "52696",
+      "name": "Santa Bárbara",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "68705",
+      "name": "Santa Bárbara",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "47720",
+      "name": "Santa Bárbara de Pinto",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "13673",
+      "name": "Santa Catalina",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "05042",
+      "name": "Santa Fé de Antioquia",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "68720",
+      "name": "Santa Helena del Opón",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "73686",
+      "name": "Santa Isabel",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "08675",
+      "name": "Santa Lucía",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "15690",
+      "name": "Santa María",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "41676",
+      "name": "Santa María",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "47001",
+      "name": "Santa Marta",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "13683",
+      "name": "Santa Rosa",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "19701",
+      "name": "Santa Rosa",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "66682",
+      "name": "Santa Rosa de Cabal",
+      "departmentDaneCode": "66"
+    },
+    {
+      "daneCode": "05686",
+      "name": "Santa Rosa de Osos",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15693",
+      "name": "Santa Rosa de Viterbo",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "13688",
+      "name": "Santa Rosa del Sur",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "99624",
+      "name": "Santa Rosalía",
+      "departmentDaneCode": "99"
+    },
+    {
+      "daneCode": "15696",
+      "name": "Santa Sofía",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "52699",
+      "name": "Santacruz",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "15686",
+      "name": "Santana",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "19698",
+      "name": "Santander de Quilichao",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "54680",
+      "name": "Santiago",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "86760",
+      "name": "Santiago",
+      "departmentDaneCode": "86"
+    },
+    {
+      "daneCode": "70820",
+      "name": "Santiago de Tolú",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "05690",
+      "name": "Santo Domingo",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "08685",
+      "name": "Santo Tomás",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "66687",
+      "name": "Santuario",
+      "departmentDaneCode": "66"
+    },
+    {
+      "daneCode": "52720",
+      "name": "Sapuyes",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "81736",
+      "name": "Saravena",
+      "departmentDaneCode": "81"
+    },
+    {
+      "daneCode": "54720",
+      "name": "Sardinata",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "25718",
+      "name": "Sasaima",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15720",
+      "name": "Sativanorte",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15723",
+      "name": "Sativasur",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "05736",
+      "name": "Segovia",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "25736",
+      "name": "Sesquilé",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "76736",
+      "name": "Sevilla",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "15740",
+      "name": "Siachoque",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25740",
+      "name": "Sibaté",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "86749",
+      "name": "Sibundoy",
+      "departmentDaneCode": "86"
+    },
+    {
+      "daneCode": "54743",
+      "name": "Silos",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "25743",
+      "name": "Silvania",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "19743",
+      "name": "Silvia",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "68745",
+      "name": "Simacota",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "25745",
+      "name": "Simijaca",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "13744",
+      "name": "Simití",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "70001",
+      "name": "Sincelejo",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "27745",
+      "name": "Sipí",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "47745",
+      "name": "Sitionuevo",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "25754",
+      "name": "Soacha",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15753",
+      "name": "Soatá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15757",
+      "name": "Socha",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "68755",
+      "name": "Socorro",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "15755",
+      "name": "Socotá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15759",
+      "name": "Sogamoso",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "18756",
+      "name": "Solano",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "08758",
+      "name": "Soledad",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "18785",
+      "name": "Solita",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "15761",
+      "name": "Somondoco",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "05756",
+      "name": "Sonsón",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "05761",
+      "name": "Sopetrán",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "13760",
+      "name": "Soplaviento",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "25758",
+      "name": "Sopó",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15762",
+      "name": "Sora",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15764",
+      "name": "Soracá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15763",
+      "name": "Sotaquirá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "19760",
+      "name": "Sotará - Paispamba",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "68770",
+      "name": "Suaita",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "08770",
+      "name": "Suan",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "19780",
+      "name": "Suárez",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "73770",
+      "name": "Suárez",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "41770",
+      "name": "Suaza",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "25769",
+      "name": "Subachoque",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "19785",
+      "name": "Sucre",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "68773",
+      "name": "Sucre",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "70771",
+      "name": "Sucre",
+      "departmentDaneCode": "70"
+    },
+    {
+      "daneCode": "25772",
+      "name": "Suesca",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25777",
+      "name": "Supatá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "17777",
+      "name": "Supía",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "68780",
+      "name": "Suratá",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "25779",
+      "name": "Susa",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15774",
+      "name": "Susacón",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15776",
+      "name": "Sutamarchán",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25781",
+      "name": "Sutatausa",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15778",
+      "name": "Sutatenza",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25785",
+      "name": "Tabio",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "27787",
+      "name": "Tadó",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "13780",
+      "name": "Talaigua Nuevo",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "20787",
+      "name": "Tamalameque",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "85400",
+      "name": "Támara",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "81794",
+      "name": "Tame",
+      "departmentDaneCode": "81"
+    },
+    {
+      "daneCode": "05789",
+      "name": "Támesis",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "52786",
+      "name": "Taminango",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "52788",
+      "name": "Tangua",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "97666",
+      "name": "Taraira",
+      "departmentDaneCode": "97"
+    },
+    {
+      "daneCode": "91798",
+      "name": "Tarapacá",
+      "departmentDaneCode": "91"
+    },
+    {
+      "daneCode": "05790",
+      "name": "Tarazá",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "41791",
+      "name": "Tarqui",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "05792",
+      "name": "Tarso",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15790",
+      "name": "Tasco",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "85410",
+      "name": "Tauramena",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "25793",
+      "name": "Tausa",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "41799",
+      "name": "Tello",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "25797",
+      "name": "Tena",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "47798",
+      "name": "Tenerife",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "25799",
+      "name": "Tenjo",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15798",
+      "name": "Tenza",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "54800",
+      "name": "Teorama",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "41801",
+      "name": "Teruel",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "41797",
+      "name": "Tesalia",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "25805",
+      "name": "Tibacuy",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15804",
+      "name": "Tibaná",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15806",
+      "name": "Tibasosa",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25807",
+      "name": "Tibirita",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "54810",
+      "name": "Tibú",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "23807",
+      "name": "Tierralta",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "41807",
+      "name": "Timaná",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "19807",
+      "name": "Timbío",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "19809",
+      "name": "Timbiquí",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "15808",
+      "name": "Tinjacá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15810",
+      "name": "Tipacoque",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "13810",
+      "name": "Tiquisio",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "05809",
+      "name": "Titiribí",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15814",
+      "name": "Toca",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25815",
+      "name": "Tocaima",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25817",
+      "name": "Tocancipá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15816",
+      "name": "Togüí",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "05819",
+      "name": "Toledo",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "54820",
+      "name": "Toledo",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "68820",
+      "name": "Tona",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "15820",
+      "name": "Tópaga",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25823",
+      "name": "Topaipí",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "19821",
+      "name": "Toribío",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "76823",
+      "name": "Toro",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "15822",
+      "name": "Tota",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "19824",
+      "name": "Totoró",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "85430",
+      "name": "Trinidad",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "76828",
+      "name": "Trujillo",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "08832",
+      "name": "Tubará",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "23815",
+      "name": "Tuchín",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "76834",
+      "name": "Tuluá",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "15001",
+      "name": "Tunja",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15832",
+      "name": "Tununguá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "52838",
+      "name": "Túquerres",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "13836",
+      "name": "Turbaco",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "13838",
+      "name": "Turbaná",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "05837",
+      "name": "Turbo",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "15835",
+      "name": "Turmequé",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15837",
+      "name": "Tuta",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "15839",
+      "name": "Tutazá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25839",
+      "name": "Ubalá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25841",
+      "name": "Ubaque",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "76845",
+      "name": "Ulloa",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "15842",
+      "name": "Úmbita",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25845",
+      "name": "Une",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "27800",
+      "name": "Unguía",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "27810",
+      "name": "Unión Panamericana",
+      "departmentDaneCode": "27"
+    },
+    {
+      "daneCode": "05842",
+      "name": "Uramita",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "50370",
+      "name": "Uribe",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "44847",
+      "name": "Uribia",
+      "departmentDaneCode": "44"
+    },
+    {
+      "daneCode": "05847",
+      "name": "Urrao",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "44855",
+      "name": "Urumita",
+      "departmentDaneCode": "44"
+    },
+    {
+      "daneCode": "08849",
+      "name": "Usiacurí",
+      "departmentDaneCode": "08"
+    },
+    {
+      "daneCode": "25851",
+      "name": "Útica",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "05854",
+      "name": "Valdivia",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "23855",
+      "name": "Valencia",
+      "departmentDaneCode": "23"
+    },
+    {
+      "daneCode": "68855",
+      "name": "Valle de San José",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "73854",
+      "name": "Valle de San Juan",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "86865",
+      "name": "Valle del Guamuez",
+      "departmentDaneCode": "86"
+    },
+    {
+      "daneCode": "20001",
+      "name": "Valledupar",
+      "departmentDaneCode": "20"
+    },
+    {
+      "daneCode": "05856",
+      "name": "Valparaíso",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "18860",
+      "name": "Valparaíso",
+      "departmentDaneCode": "18"
+    },
+    {
+      "daneCode": "05858",
+      "name": "Vegachí",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "68861",
+      "name": "Vélez",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "73861",
+      "name": "Venadillo",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "05861",
+      "name": "Venecia",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "25506",
+      "name": "Venecia",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15861",
+      "name": "Ventaquemada",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25862",
+      "name": "Vergara",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "76863",
+      "name": "Versalles",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "68867",
+      "name": "Vetas",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "25867",
+      "name": "Vianí",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "17867",
+      "name": "Victoria",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "05873",
+      "name": "Vigía del Fuerte",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "76869",
+      "name": "Vijes",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "54871",
+      "name": "Villa Caro",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "15407",
+      "name": "Villa de Leyva",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25843",
+      "name": "Villa de San Diego de Ubaté",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "54874",
+      "name": "Villa del Rosario",
+      "departmentDaneCode": "54"
+    },
+    {
+      "daneCode": "19845",
+      "name": "Villa Rica",
+      "departmentDaneCode": "19"
+    },
+    {
+      "daneCode": "86885",
+      "name": "Villagarzón",
+      "departmentDaneCode": "86"
+    },
+    {
+      "daneCode": "25871",
+      "name": "Villagómez",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "73870",
+      "name": "Villahermosa",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "17873",
+      "name": "Villamaría",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "13873",
+      "name": "Villanueva",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "44874",
+      "name": "Villanueva",
+      "departmentDaneCode": "44"
+    },
+    {
+      "daneCode": "68872",
+      "name": "Villanueva",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "85440",
+      "name": "Villanueva",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "25873",
+      "name": "Villapinzón",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "73873",
+      "name": "Villarrica",
+      "departmentDaneCode": "73"
+    },
+    {
+      "daneCode": "50001",
+      "name": "Villavicencio",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "41872",
+      "name": "Villavieja",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "25875",
+      "name": "Villeta",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25878",
+      "name": "Viotá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "15879",
+      "name": "Viracachá",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "50711",
+      "name": "Vistahermosa",
+      "departmentDaneCode": "50"
+    },
+    {
+      "daneCode": "17877",
+      "name": "Viterbo",
+      "departmentDaneCode": "17"
+    },
+    {
+      "daneCode": "25885",
+      "name": "Yacopí",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "52885",
+      "name": "Yacuanquer",
+      "departmentDaneCode": "52"
+    },
+    {
+      "daneCode": "41885",
+      "name": "Yaguará",
+      "departmentDaneCode": "41"
+    },
+    {
+      "daneCode": "05885",
+      "name": "Yalí",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "05887",
+      "name": "Yarumal",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "97889",
+      "name": "Yavaraté",
+      "departmentDaneCode": "97"
+    },
+    {
+      "daneCode": "05890",
+      "name": "Yolombó",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "05893",
+      "name": "Yondó",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "85001",
+      "name": "Yopal",
+      "departmentDaneCode": "85"
+    },
+    {
+      "daneCode": "76890",
+      "name": "Yotoco",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "76892",
+      "name": "Yumbo",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "13894",
+      "name": "Zambrano",
+      "departmentDaneCode": "13"
+    },
+    {
+      "daneCode": "68895",
+      "name": "Zapatoca",
+      "departmentDaneCode": "68"
+    },
+    {
+      "daneCode": "47960",
+      "name": "Zapayán",
+      "departmentDaneCode": "47"
+    },
+    {
+      "daneCode": "05895",
+      "name": "Zaragoza",
+      "departmentDaneCode": "05"
+    },
+    {
+      "daneCode": "76895",
+      "name": "Zarzal",
+      "departmentDaneCode": "76"
+    },
+    {
+      "daneCode": "15897",
+      "name": "Zetaquira",
+      "departmentDaneCode": "15"
+    },
+    {
+      "daneCode": "25898",
+      "name": "Zipacón",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "25899",
+      "name": "Zipaquirá",
+      "departmentDaneCode": "25"
+    },
+    {
+      "daneCode": "47980",
+      "name": "Zona Bananera",
+      "departmentDaneCode": "47"
+    }
+  ]
+}
