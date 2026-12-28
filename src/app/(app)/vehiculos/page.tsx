@@ -30,6 +30,13 @@ const money = new Intl.NumberFormat("es-CO", {
   maximumFractionDigits: 0,
 });
 const number = new Intl.NumberFormat("es-CO");
+const statusLabels = {
+  DRAFT: "borrador",
+  PUBLISHED: "disponible",
+  RESERVED: "reservado",
+  SOLD: "vendido",
+  ARCHIVED: "archivado",
+} as const;
 
 export default async function VehiclesPage() {
   const user = await getCurrentSeller();
@@ -40,9 +47,8 @@ export default async function VehiclesPage() {
   const vehicles = await prisma.vehicle.findMany({
     where: {
       sellerId: user.seller.id,
-      status: "PUBLISHED",
     },
-    orderBy: { publishedAt: "desc" },
+    orderBy: { updatedAt: "desc" },
     select: {
       id: true,
       make: true,
@@ -55,12 +61,16 @@ export default async function VehiclesPage() {
       fuelType: true,
       isNegotiable: true,
       acceptsTrade: true,
-      relevantLinks: true,
+      status: true,
+      externalLinks: {
+        orderBy: { sortOrder: "asc" },
+        select: { url: true },
+      },
       city: { select: { name: true } },
       photos: {
-        orderBy: { sortOrder: "asc" },
+        orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }],
         take: 1,
-        select: { url: true, altText: true },
+        select: { id: true, altText: true },
       },
       seller: {
         select: {
@@ -77,10 +87,10 @@ export default async function VehiclesPage() {
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="text-nota text-primario font-semibold tracking-wide uppercase">
-            Publicaciones activas
+            Tus publicaciones
           </p>
           <h1 className="font-display text-titulo text-confianza mt-1 font-bold">
-            Vehículos en venta
+            Vehículos publicados
           </h1>
         </div>
         <Link
@@ -120,8 +130,10 @@ export default async function VehiclesPage() {
                 <VehicleCard
                   listing={{
                     id: vehicle.id,
-                    status: "disponible",
-                    photoUrl: vehicle.photos[0]?.url,
+                    status: statusLabels[vehicle.status],
+                    photoUrl: vehicle.photos[0]
+                      ? `/media/vehicle-photos/${vehicle.photos[0].id}`
+                      : undefined,
                     photoAlt: vehicle.photos[0]?.altText ?? title,
                     price: money.format(Number(vehicle.price)),
                     title,
@@ -130,8 +142,11 @@ export default async function VehiclesPage() {
                       ...(vehicle.isNegotiable ? ["Negociable"] : []),
                       ...(vehicle.acceptsTrade ? ["Acepta permuta"] : []),
                     ],
-                    relevantLinks: vehicle.relevantLinks,
-                    editHref: `/vehiculos/${vehicle.id}/editar`,
+                    externalLinks: vehicle.externalLinks.map(({ url }) => url),
+                    editHref:
+                      vehicle.status === "SOLD" || vehicle.status === "ARCHIVED"
+                        ? undefined
+                        : `/vehiculos/${vehicle.id}/editar`,
                     seller: {
                       initials: vehicle.seller.displayName
                         .split(/\s+/)

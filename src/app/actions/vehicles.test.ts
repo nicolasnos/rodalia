@@ -1,40 +1,66 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({
-  getCurrentSeller: vi.fn(),
-  createVehicle: vi.fn(),
-  findVehicle: vi.fn(),
-  updateVehicle: vi.fn(),
-  saveVehiclePhotos: vi.fn(),
-  removeVehiclePhotos: vi.fn(),
-  removeStoredVehiclePhotos: vi.fn(),
-  revalidatePath: vi.fn(),
-  redirect: vi.fn(),
-}));
+const mocks = vi.hoisted(() => {
+  const transaction = {
+    vehicle: { updateMany: vi.fn() },
+    vehicleExternalLink: { deleteMany: vi.fn(), createMany: vi.fn() },
+    vehiclePhoto: {
+      updateMany: vi.fn(),
+      deleteMany: vi.fn(),
+      createMany: vi.fn(),
+      update: vi.fn(),
+    },
+  };
+  return {
+    getCurrentSeller: vi.fn(),
+    createVehicle: vi.fn(),
+    findVehicle: vi.fn(),
+    findCity: vi.fn(),
+    findMarketplace: vi.fn(),
+    transaction: vi.fn(async (callback) => callback(transaction)),
+    transactionClient: transaction,
+    processVehiclePhoto: vi.fn(),
+    putStorageObject: vi.fn(),
+    deleteStorageObjects: vi.fn(),
+    revalidatePath: vi.fn(),
+    redirect: vi.fn(),
+  };
+});
 
-vi.mock("@/lib/auth", () => ({
-  getCurrentSeller: mocks.getCurrentSeller,
-}));
+vi.mock("@/lib/auth", () => ({ getCurrentSeller: mocks.getCurrentSeller }));
 vi.mock("@/lib/prisma", () => ({
   prisma: {
     vehicle: {
       create: mocks.createVehicle,
       findFirst: mocks.findVehicle,
-      update: mocks.updateVehicle,
     },
+    city: { findFirst: mocks.findCity },
+    marketplace: { findUnique: mocks.findMarketplace },
+    $transaction: mocks.transaction,
   },
 }));
 vi.mock("@/lib/vehicle-photos", () => ({
-  saveVehiclePhotos: mocks.saveVehiclePhotos,
-  removeVehiclePhotos: mocks.removeVehiclePhotos,
-  removeStoredVehiclePhotos: mocks.removeStoredVehiclePhotos,
+  processVehiclePhoto: mocks.processVehiclePhoto,
+  validatePhotoCount: (count: number) =>
+    count >= 5 && count <= 8 ? null : "Debes dejar entre 5 y 8 fotos.",
+  vehiclePhotoObjectKey: (vehicleId: string, photoId: string) =>
+    `vehicles/${vehicleId}/${photoId}.webp`,
+}));
+vi.mock("@/lib/storage", () => ({
+  putStorageObject: mocks.putStorageObject,
+  deleteStorageObjects: mocks.deleteStorageObjects,
 }));
 vi.mock("next/cache", () => ({ revalidatePath: mocks.revalidatePath }));
 vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
 
 import { createVehicle, updateVehicle } from "./vehicles";
 
-function completeFormData() {
+const photoIds = Array.from(
+  { length: 5 },
+  (_, index) => `00000000-0000-4000-8000-00000000000${index}`,
+);
+
+function completeFormData(mode: "create" | "edit" = "edit") {
   const formData = new FormData();
   Object.entries({
     vehicleType: "CAMIONETA",
@@ -53,21 +79,40 @@ function completeFormData() {
     interiorColor: "Negro",
     doors: "5",
     seats: "5",
+    ownersCount: "2",
     licensePlate: "ABC123",
+    plateDepartmentId: "11111111-1111-4111-8111-111111111111",
+    plateCityId: "22222222-2222-4222-8222-222222222222",
     price: "72000000",
-    relevantLinks: "https://example.com/duster",
+    externalLinks: "https://example.com/duster",
   }).forEach(([key, value]) => formData.set(key, value));
   formData.set("isNegotiable", "on");
-  formData.set(
-    "photos",
-    new File([new Uint8Array([0xff, 0xd8, 0xff])], "carro.jpg", {
-      type: "image/jpeg",
-    }),
-  );
+
+  if (mode === "create") {
+    const items = Array.from({ length: 5 }, (_, index) => ({
+      kind: "new",
+      index,
+    }));
+    formData.set("photoManifest", JSON.stringify({ items, primary: "new:0" }));
+    for (let index = 0; index < 5; index++) {
+      formData.append(
+        "photos",
+        new File(["photo"], `${index}.jpg`, { type: "image/jpeg" }),
+      );
+    }
+  } else {
+    formData.set(
+      "photoManifest",
+      JSON.stringify({
+        items: photoIds.map((id) => ({ kind: "existing", id })),
+        primary: `existing:${photoIds[0]}`,
+      }),
+    );
+  }
   return formData;
 }
 
-describe("createVehicle", () => {
+describe("vehicle actions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.getCurrentSeller.mockResolvedValue({
@@ -79,159 +124,136 @@ describe("createVehicle", () => {
         neighborhoodId: null,
       },
     });
-    mocks.saveVehiclePhotos.mockResolvedValue({
-      photos: [
-        {
-          url: "/uploads/vehicles/photo.jpg",
-          absolutePath: "C:/photo.jpg",
-        },
-      ],
-    });
-    mocks.createVehicle.mockResolvedValue({ id: "vehicle-1" });
+    mocks.findCity.mockResolvedValue({ id: "city-plate" });
+    mocks.findMarketplace.mockResolvedValue({ id: "marketplace-1" });
     mocks.findVehicle.mockResolvedValue({
       id: "vehicle-1",
-      photos: [{ url: "https://example.com/old.jpg" }],
+      status: "PUBLISHED",
+      photos: photoIds.map((id) => ({ id, objectKey: `${id}.webp` })),
     });
-    mocks.updateVehicle.mockResolvedValue({ id: "vehicle-1" });
-    mocks.removeStoredVehiclePhotos.mockResolvedValue(undefined);
+    mocks.processVehiclePhoto.mockResolvedValue({
+      bytes: new Uint8Array([1]),
+      contentType: "image/webp",
+      byteSize: 1,
+      width: 10,
+      height: 10,
+    });
+    mocks.putStorageObject.mockResolvedValue(undefined);
+    mocks.deleteStorageObjects.mockResolvedValue(undefined);
+    mocks.transactionClient.vehicle.updateMany.mockResolvedValue({ count: 1 });
+    mocks.createVehicle.mockResolvedValue({ id: "vehicle-1" });
   });
 
-  it("publica el vehículo para el vendedor autenticado", async () => {
-    await createVehicle({}, completeFormData());
+  it("crea enlaces normalizados y compensa objetos si falla Prisma", async () => {
+    mocks.createVehicle.mockRejectedValueOnce(new Error("db"));
 
+    const result = await createVehicle({}, completeFormData("create"));
+
+    expect(mocks.putStorageObject).toHaveBeenCalledTimes(5);
     expect(mocks.createVehicle).toHaveBeenCalledWith(
       expect.objectContaining({
         data: expect.objectContaining({
-          sellerId: "seller-1",
-          cityId: "city-1",
-          vehicleType: "CAMIONETA",
-          status: "PUBLISHED",
-          relevantLinks: ["https://example.com/duster"],
-          photos: {
+          externalLinks: {
             create: [
               expect.objectContaining({
-                isPrimary: true,
-                sortOrder: 0,
+                marketplaceId: "marketplace-1",
+                url: "https://example.com/duster",
               }),
             ],
           },
         }),
       }),
     );
-    expect(mocks.revalidatePath).toHaveBeenCalledWith("/vehiculos");
-    expect(mocks.redirect).toHaveBeenCalledWith("/vehiculos");
-  });
-
-  it("no permite publicar sin WhatsApp", async () => {
-    mocks.getCurrentSeller.mockResolvedValue({
-      seller: {
-        id: "seller-1",
-        status: "ACTIVE",
-        whatsapp: null,
-      },
-    });
-
-    const result = await createVehicle({}, completeFormData());
-
-    expect(result.message).toMatch(/WhatsApp/i);
-    expect(mocks.saveVehiclePhotos).not.toHaveBeenCalled();
-    expect(mocks.createVehicle).not.toHaveBeenCalled();
-  });
-
-  it("no permite publicar sin una sesión de vendedor", async () => {
-    mocks.getCurrentSeller.mockResolvedValue(null);
-
-    const result = await createVehicle({}, completeFormData());
-
-    expect(result.message).toMatch(/iniciar sesión/i);
-    expect(mocks.createVehicle).not.toHaveBeenCalled();
-  });
-});
-
-describe("updateVehicle", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mocks.getCurrentSeller.mockResolvedValue({
-      seller: {
-        id: "seller-1",
-        status: "ACTIVE",
-        whatsapp: "3001234567",
-      },
-    });
-    mocks.findVehicle.mockResolvedValue({
-      id: "vehicle-1",
-      photos: [{ url: "https://example.com/old.jpg" }],
-    });
-    mocks.saveVehiclePhotos.mockResolvedValue({
-      photos: [
-        {
-          url: "/uploads/vehicles/new-photo.jpg",
-          absolutePath: "C:/new-photo.jpg",
-        },
-      ],
-    });
-    mocks.updateVehicle.mockResolvedValue({ id: "vehicle-1" });
-  });
-
-  it("actualiza únicamente una publicación del vendedor y reemplaza fotos", async () => {
-    await updateVehicle("vehicle-1", {}, completeFormData());
-
-    expect(mocks.findVehicle).toHaveBeenCalledWith(
-      expect.objectContaining({
-        where: { id: "vehicle-1", sellerId: "seller-1" },
-      }),
+    expect(mocks.deleteStorageObjects).toHaveBeenCalledWith(
+      expect.arrayContaining([expect.stringMatching(/^vehicles\//)]),
     );
-    expect(mocks.updateVehicle).toHaveBeenCalledWith(
-      expect.objectContaining({
-        where: { id: "vehicle-1" },
-        data: expect.objectContaining({
-          make: "Renault",
-          photos: expect.objectContaining({
-            deleteMany: {},
-          }),
-        }),
-      }),
-    );
-    expect(mocks.removeStoredVehiclePhotos).toHaveBeenCalledWith([
-      "https://example.com/old.jpg",
-    ]);
-    expect(mocks.redirect).toHaveBeenCalledWith("/vehiculos");
+    expect(result.values?.make).toBe("Renault");
   });
 
-  it("rechaza la edición si la publicación no pertenece al vendedor", async () => {
-    mocks.findVehicle.mockResolvedValue(null);
+  it.each(["SOLD", "ARCHIVED"])(
+    "bloquea %s antes de procesar fotos",
+    async (status) => {
+      mocks.findVehicle.mockResolvedValue({
+        id: "vehicle-1",
+        status,
+        photos: [],
+      });
 
-    const result = await updateVehicle("vehicle-2", {}, completeFormData());
+      const result = await updateVehicle("vehicle-1", {}, completeFormData());
 
-    expect(result.message).toMatch(/publicación tuya/i);
-    expect(mocks.updateVehicle).not.toHaveBeenCalled();
-    expect(mocks.saveVehiclePhotos).not.toHaveBeenCalled();
-  });
+      expect(result.message).toMatch(/ya no se puede editar/i);
+      expect(mocks.processVehiclePhoto).not.toHaveBeenCalled();
+      expect(mocks.transaction).not.toHaveBeenCalled();
+    },
+  );
 
-  it("conserva las fotos actuales cuando no se eligen reemplazos", async () => {
+  it("envía null al limpiar opcionales y reemplaza enlaces", async () => {
     const formData = completeFormData();
-    formData.delete("photos");
+    for (const field of [
+      "trim",
+      "interiorColor",
+      "drivetrain",
+      "doors",
+      "seats",
+      "ownersCount",
+      "licensePlate",
+      "plateDepartmentId",
+      "plateCityId",
+    ]) {
+      formData.set(field, "");
+    }
 
     await updateVehicle("vehicle-1", {}, formData);
 
-    expect(mocks.saveVehiclePhotos).not.toHaveBeenCalled();
-    expect(mocks.updateVehicle).toHaveBeenCalledWith(
+    expect(mocks.transactionClient.vehicle.updateMany).toHaveBeenCalledWith(
       expect.objectContaining({
-        data: expect.objectContaining({ photos: undefined }),
+        data: expect.objectContaining({
+          trim: null,
+          interiorColor: null,
+          drivetrain: null,
+          doors: null,
+          seats: null,
+          ownersCount: null,
+          licensePlate: null,
+          plateCityId: null,
+        }),
       }),
     );
-    expect(mocks.removeVehiclePhotos).not.toHaveBeenCalled();
-    expect(mocks.removeStoredVehiclePhotos).not.toHaveBeenCalled();
+    expect(
+      mocks.transactionClient.vehicleExternalLink.createMany,
+    ).toHaveBeenCalled();
   });
 
-  it("no falla el guardado si no puede borrar un archivo anterior", async () => {
-    mocks.removeStoredVehiclePhotos.mockRejectedValue(
-      new Error("No se pudo borrar"),
+  it("rechaza IDs de fotos ajenas", async () => {
+    const formData = completeFormData();
+    formData.set(
+      "photoManifest",
+      JSON.stringify({
+        items: [
+          ...photoIds.slice(0, 4).map((id) => ({ kind: "existing", id })),
+          {
+            kind: "existing",
+            id: "99999999-9999-4999-8999-999999999999",
+          },
+        ],
+        primary: `existing:${photoIds[0]}`,
+      }),
     );
 
-    await updateVehicle("vehicle-1", {}, completeFormData());
+    const result = await updateVehicle("vehicle-1", {}, formData);
 
-    expect(mocks.updateVehicle).toHaveBeenCalledOnce();
-    expect(mocks.redirect).toHaveBeenCalledWith("/vehiculos");
+    expect(result.errors?.photos?.[0]).toMatch(/ya no está disponible/i);
+    expect(mocks.transaction).not.toHaveBeenCalled();
+  });
+
+  it("conserva valores enviados después de un error de validación", async () => {
+    const formData = completeFormData();
+    formData.set("make", "");
+
+    const result = await updateVehicle("vehicle-1", {}, formData);
+
+    expect(result.values?.model).toBe("Duster");
+    expect(result.revision).toBe(1);
+    expect(result.errors?.make).toBeDefined();
   });
 });

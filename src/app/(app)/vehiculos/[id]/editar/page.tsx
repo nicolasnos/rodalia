@@ -7,6 +7,7 @@ import {
 } from "@/components/vehicle-form";
 import { getCurrentSeller } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { getVehicleDepartments } from "@/lib/vehicle-catalog";
 
 export const instant = false;
 
@@ -15,13 +16,21 @@ export default async function EditVehiclePage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const [{ id }, user] = await Promise.all([params, getCurrentSeller()]);
+  const [{ id }, user, departments] = await Promise.all([
+    params,
+    getCurrentSeller(),
+    getVehicleDepartments(),
+  ]);
   if (!user?.seller) {
     return null;
   }
 
   const vehicle = await prisma.vehicle.findFirst({
-    where: { id, sellerId: user.seller.id },
+    where: {
+      id,
+      sellerId: user.seller.id,
+      status: { notIn: ["SOLD", "ARCHIVED"] },
+    },
     select: {
       id: true,
       vehicleType: true,
@@ -40,12 +49,20 @@ export default async function EditVehiclePage({
       interiorColor: true,
       doors: true,
       seats: true,
+      ownersCount: true,
       licensePlate: true,
+      plateCity: { select: { id: true, departmentId: true } },
       price: true,
       isNegotiable: true,
       acceptsTrade: true,
-      relevantLinks: true,
-      _count: { select: { photos: true } },
+      externalLinks: {
+        orderBy: { sortOrder: "asc" },
+        select: { url: true },
+      },
+      photos: {
+        orderBy: { sortOrder: "asc" },
+        select: { id: true, isPrimary: true },
+      },
     },
   });
 
@@ -56,7 +73,11 @@ export default async function EditVehiclePage({
   const values: VehicleFormValues = {
     ...vehicle,
     price: vehicle.price.toString(),
-    photoCount: vehicle._count.photos,
+    externalLinks: vehicle.externalLinks.map(({ url }) => url),
+    photos: vehicle.photos.map((photo) => ({
+      ...photo,
+      url: `/media/vehicle-photos/${photo.id}`,
+    })),
   };
 
   return (
@@ -81,6 +102,7 @@ export default async function EditVehiclePage({
 
       <EditVehicleForm
         hasWhatsapp={Boolean(user.seller.whatsapp)}
+        departments={departments}
         vehicle={values}
       />
     </main>

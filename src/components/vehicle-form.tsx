@@ -5,6 +5,10 @@ import { useActionState, useState } from "react";
 import { createVehicle, updateVehicle } from "@/app/actions/vehicles";
 import { authInputClassName } from "@/components/auth-shell";
 import { SubmitButton } from "@/components/submit-button";
+import {
+  type ExistingVehiclePhoto,
+  VehiclePhotoEditor,
+} from "@/components/vehicle-photo-editor";
 import type { VehicleFormState } from "@/lib/vehicle-validation";
 
 const initialState: VehicleFormState = {};
@@ -49,12 +53,20 @@ export type VehicleFormValues = {
   interiorColor: string | null;
   doors: number | null;
   seats: number | null;
+  ownersCount: number | null;
   licensePlate: string | null;
+  plateCity: { id: string; departmentId: string } | null;
   price: string;
   isNegotiable: boolean;
   acceptsTrade: boolean;
-  relevantLinks: string[];
-  photoCount: number;
+  externalLinks: string[];
+  photos: ExistingVehiclePhoto[];
+};
+
+export type VehicleDepartmentOption = {
+  id: string;
+  name: string;
+  cities: Array<{ id: string; name: string }>;
 };
 
 function FieldError({
@@ -120,27 +132,48 @@ type VehicleFormProps =
   | {
       mode: "create";
       hasWhatsapp: boolean;
+      departments: VehicleDepartmentOption[];
       vehicle?: never;
     }
   | {
       mode: "edit";
       hasWhatsapp: boolean;
+      departments: VehicleDepartmentOption[];
       vehicle: VehicleFormValues;
     };
 
-export function CreateVehicleForm({ hasWhatsapp }: { hasWhatsapp: boolean }) {
-  return <VehicleForm mode="create" hasWhatsapp={hasWhatsapp} />;
+export function CreateVehicleForm({
+  hasWhatsapp,
+  departments,
+}: {
+  hasWhatsapp: boolean;
+  departments: VehicleDepartmentOption[];
+}) {
+  return (
+    <VehicleForm
+      mode="create"
+      hasWhatsapp={hasWhatsapp}
+      departments={departments}
+    />
+  );
 }
 
 export function EditVehicleForm({
   hasWhatsapp,
+  departments,
   vehicle,
 }: {
   hasWhatsapp: boolean;
+  departments: VehicleDepartmentOption[];
   vehicle: VehicleFormValues;
 }) {
   return (
-    <VehicleForm mode="edit" hasWhatsapp={hasWhatsapp} vehicle={vehicle} />
+    <VehicleForm
+      mode="edit"
+      hasWhatsapp={hasWhatsapp}
+      departments={departments}
+      vehicle={vehicle}
+    />
   );
 }
 
@@ -153,8 +186,32 @@ function VehicleForm(props: VehicleFormProps) {
       ? updateVehicle.bind(null, props.vehicle.id)
       : createVehicle;
   const [state, action] = useActionState(formAction, initialState);
-  const [vehicleType, setVehicleType] = useState(vehicle?.vehicleType ?? "CAR");
+  const submittedText = (name: string, fallback = "") => {
+    const value = state.values?.[name];
+    return typeof value === "string" ? value : fallback;
+  };
+  const submittedBoolean = (name: string, fallback = false) => {
+    const value = state.values?.[name];
+    return typeof value === "boolean" ? value : fallback;
+  };
+  const submittedLines = (name: string, fallback: string[] = []) => {
+    const value = state.values?.[name];
+    return Array.isArray(value) ? value.join("\n") : fallback.join("\n");
+  };
+  const initialVehicleType = submittedText(
+    "vehicleType",
+    vehicle?.vehicleType ?? "CAR",
+  ) as VehicleFormValues["vehicleType"];
+  const [vehicleType, setVehicleType] = useState(initialVehicleType);
+  const initialDepartmentId = submittedText(
+    "plateDepartmentId",
+    vehicle?.plateCity?.departmentId ?? "",
+  );
+  const [plateDepartmentId, setPlateDepartmentId] =
+    useState(initialDepartmentId);
   const isMotorcycle = vehicleType === "MOTORCYCLE";
+  const cities =
+    props.departments.find(({ id }) => id === plateDepartmentId)?.cities ?? [];
 
   if (!hasWhatsapp) {
     return (
@@ -166,7 +223,11 @@ function VehicleForm(props: VehicleFormProps) {
   }
 
   return (
-    <form action={action} className="flex flex-col gap-6">
+    <form
+      key={state.revision ?? 0}
+      action={action}
+      className="flex flex-col gap-6"
+    >
       {state.message ? (
         <p
           role="alert"
@@ -204,7 +265,7 @@ function VehicleForm(props: VehicleFormProps) {
             name="make"
             className={authInputClassName}
             placeholder="Ej. Mazda"
-            defaultValue={vehicle?.make}
+            defaultValue={submittedText("make", vehicle?.make ?? "")}
             required
             aria-describedby="make-error"
           />
@@ -217,7 +278,7 @@ function VehicleForm(props: VehicleFormProps) {
             name="model"
             className={authInputClassName}
             placeholder="Ej. 3"
-            defaultValue={vehicle?.model}
+            defaultValue={submittedText("model", vehicle?.model ?? "")}
             required
             aria-describedby="model-error"
           />
@@ -232,7 +293,7 @@ function VehicleForm(props: VehicleFormProps) {
             name="trim"
             className={authInputClassName}
             placeholder="Ej. Touring"
-            defaultValue={vehicle?.trim ?? ""}
+            defaultValue={submittedText("trim", vehicle?.trim ?? "")}
             aria-describedby="trim-error"
           />
           <FieldError name="trim" state={state} />
@@ -243,7 +304,10 @@ function VehicleForm(props: VehicleFormProps) {
             id="year"
             name="year"
             className={authInputClassName}
-            defaultValue={vehicle?.year ?? ""}
+            defaultValue={submittedText(
+              "year",
+              vehicle?.year ? String(vehicle.year) : "",
+            )}
             required
             aria-describedby="year-error"
           >
@@ -264,7 +328,10 @@ function VehicleForm(props: VehicleFormProps) {
             id="condition"
             name="condition"
             className={authInputClassName}
-            defaultValue={vehicle?.condition ?? "USED"}
+            defaultValue={submittedText(
+              "condition",
+              vehicle?.condition ?? "USED",
+            )}
           >
             <option value="USED">Usado</option>
             <option value="NEW">Nuevo</option>
@@ -285,11 +352,37 @@ function VehicleForm(props: VehicleFormProps) {
             inputMode="numeric"
             className={authInputClassName}
             placeholder="Ej. 62000"
-            defaultValue={vehicle?.mileageKm}
+            defaultValue={submittedText(
+              "mileageKm",
+              vehicle ? String(vehicle.mileageKm) : "",
+            )}
             required
             aria-describedby="mileageKm-error"
           />
           <FieldError name="mileageKm" state={state} />
+        </div>
+        <div>
+          <Label htmlFor="ownersCount" optional>
+            Número de propietarios anteriores
+          </Label>
+          <input
+            id="ownersCount"
+            name="ownersCount"
+            type="number"
+            min="0"
+            max="20"
+            inputMode="numeric"
+            className={authInputClassName}
+            defaultValue={submittedText(
+              "ownersCount",
+              vehicle?.ownersCount !== null &&
+                vehicle?.ownersCount !== undefined
+                ? String(vehicle.ownersCount)
+                : "",
+            )}
+            aria-describedby="ownersCount-error"
+          />
+          <FieldError name="ownersCount" state={state} />
         </div>
         <div>
           <Label htmlFor="fuelType">Combustible</Label>
@@ -297,7 +390,10 @@ function VehicleForm(props: VehicleFormProps) {
             id="fuelType"
             name="fuelType"
             className={authInputClassName}
-            defaultValue={vehicle?.fuelType ?? "GASOLINE"}
+            defaultValue={submittedText(
+              "fuelType",
+              vehicle?.fuelType ?? "GASOLINE",
+            )}
           >
             <option value="GASOLINE">Gasolina</option>
             <option value="DIESEL">Diésel</option>
@@ -314,7 +410,10 @@ function VehicleForm(props: VehicleFormProps) {
             id="transmission"
             name="transmission"
             className={authInputClassName}
-            defaultValue={vehicle?.transmission ?? "AUTOMATIC"}
+            defaultValue={submittedText(
+              "transmission",
+              vehicle?.transmission ?? "AUTOMATIC",
+            )}
           >
             <option value="MANUAL">Manual</option>
             <option value="AUTOMATIC">Automática</option>
@@ -331,7 +430,10 @@ function VehicleForm(props: VehicleFormProps) {
                 id="bodyType"
                 name="bodyType"
                 className={authInputClassName}
-                defaultValue={vehicle?.bodyType ?? ""}
+                defaultValue={submittedText(
+                  "bodyType",
+                  vehicle?.bodyType ?? "",
+                )}
                 required
                 aria-describedby="bodyType-error"
               >
@@ -358,7 +460,10 @@ function VehicleForm(props: VehicleFormProps) {
                 id="drivetrain"
                 name="drivetrain"
                 className={authInputClassName}
-                defaultValue={vehicle?.drivetrain ?? ""}
+                defaultValue={submittedText(
+                  "drivetrain",
+                  vehicle?.drivetrain ?? "",
+                )}
               >
                 <option value="">Sin especificar</option>
                 <option value="FWD">Delantera</option>
@@ -379,7 +484,10 @@ function VehicleForm(props: VehicleFormProps) {
             id="exteriorColor"
             name="exteriorColor"
             className={authInputClassName}
-            defaultValue={vehicle?.exteriorColor}
+            defaultValue={submittedText(
+              "exteriorColor",
+              vehicle?.exteriorColor ?? "",
+            )}
             required
             aria-describedby="exteriorColor-error"
           />
@@ -395,7 +503,10 @@ function VehicleForm(props: VehicleFormProps) {
                 id="interiorColor"
                 name="interiorColor"
                 className={authInputClassName}
-                defaultValue={vehicle?.interiorColor ?? ""}
+                defaultValue={submittedText(
+                  "interiorColor",
+                  vehicle?.interiorColor ?? "",
+                )}
               />
             </div>
             <div>
@@ -409,7 +520,10 @@ function VehicleForm(props: VehicleFormProps) {
                 min="1"
                 max="10"
                 className={authInputClassName}
-                defaultValue={vehicle?.doors ?? ""}
+                defaultValue={submittedText(
+                  "doors",
+                  vehicle?.doors ? String(vehicle.doors) : "",
+                )}
               />
             </div>
             <div>
@@ -423,7 +537,10 @@ function VehicleForm(props: VehicleFormProps) {
                 min="1"
                 max="30"
                 className={authInputClassName}
-                defaultValue={vehicle?.seats ?? ""}
+                defaultValue={submittedText(
+                  "seats",
+                  vehicle?.seats ? String(vehicle.seats) : "",
+                )}
               />
             </div>
           </>
@@ -442,7 +559,7 @@ function VehicleForm(props: VehicleFormProps) {
             inputMode="numeric"
             className={authInputClassName}
             placeholder="Ej. 58900000"
-            defaultValue={vehicle?.price}
+            defaultValue={submittedText("price", vehicle?.price ?? "")}
             required
             aria-describedby="price-error"
           />
@@ -458,7 +575,10 @@ function VehicleForm(props: VehicleFormProps) {
             className={authInputClassName}
             maxLength={10}
             placeholder="Ej. ABC123"
-            defaultValue={vehicle?.licensePlate ?? ""}
+            defaultValue={submittedText(
+              "licensePlate",
+              vehicle?.licensePlate ?? "",
+            )}
             aria-describedby="plate-help licensePlate-error"
           />
           <p id="plate-help" className="text-nota text-secundario mt-1">
@@ -466,12 +586,59 @@ function VehicleForm(props: VehicleFormProps) {
           </p>
           <FieldError name="licensePlate" state={state} />
         </div>
+        <div>
+          <Label htmlFor="plateDepartmentId" optional>
+            Departamento de la placa
+          </Label>
+          <select
+            id="plateDepartmentId"
+            name="plateDepartmentId"
+            className={authInputClassName}
+            value={plateDepartmentId}
+            onChange={(event) => setPlateDepartmentId(event.target.value)}
+          >
+            <option value="">Sin especificar</option>
+            {props.departments.map((department) => (
+              <option key={department.id} value={department.id}>
+                {department.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <Label htmlFor="plateCityId" optional>
+            Ciudad de la placa
+          </Label>
+          <select
+            key={plateDepartmentId}
+            id="plateCityId"
+            name="plateCityId"
+            className={authInputClassName}
+            defaultValue={submittedText(
+              "plateCityId",
+              vehicle?.plateCity?.id ?? "",
+            )}
+            disabled={!plateDepartmentId}
+            aria-describedby="plateCityId-error"
+          >
+            <option value="">Sin especificar</option>
+            {cities.map((city) => (
+              <option key={city.id} value={city.id}>
+                {city.name}
+              </option>
+            ))}
+          </select>
+          <FieldError name="plateCityId" state={state} />
+        </div>
         <label className="flex min-h-12 items-center gap-3">
           <input
             type="checkbox"
             name="isNegotiable"
             className="accent-primario size-5"
-            defaultChecked={vehicle?.isNegotiable}
+            defaultChecked={submittedBoolean(
+              "isNegotiable",
+              vehicle?.isNegotiable ?? false,
+            )}
           />
           El precio es negociable
         </label>
@@ -480,7 +647,10 @@ function VehicleForm(props: VehicleFormProps) {
             type="checkbox"
             name="acceptsTrade"
             className="accent-primario size-5"
-            defaultChecked={vehicle?.acceptsTrade}
+            defaultChecked={submittedBoolean(
+              "acceptsTrade",
+              vehicle?.acceptsTrade ?? false,
+            )}
           />
           Acepta permuta
         </label>
@@ -499,55 +669,48 @@ function VehicleForm(props: VehicleFormProps) {
             minLength={20}
             maxLength={2000}
             className={`${authInputClassName} h-auto py-3`}
-            defaultValue={vehicle?.description}
+            defaultValue={submittedText(
+              "description",
+              vehicle?.description ?? "",
+            )}
             required
             aria-describedby="description-error"
           />
           <FieldError name="description" state={state} />
         </div>
         <div className="sm:col-span-2">
-          <Label htmlFor="relevantLinks" optional>
+          <Label htmlFor="externalLinks" optional>
             Enlaces adicionales
           </Label>
           <textarea
-            id="relevantLinks"
-            name="relevantLinks"
+            id="externalLinks"
+            name="externalLinks"
             rows={3}
             className={`${authInputClassName} h-auto py-3`}
-            placeholder={"https://...\nhttps://..."}
-            defaultValue={vehicle?.relevantLinks.join("\n")}
-            aria-describedby="links-help relevantLinks-error"
+            placeholder={"https://ejemplo.com/publicacion"}
+            defaultValue={submittedLines(
+              "externalLinks",
+              vehicle?.externalLinks,
+            )}
+            aria-describedby="links-help externalLinks-error"
           />
           <p id="links-help" className="text-nota text-secundario mt-1">
-            Un enlace por línea, máximo 5. Se mostrarán como enlaces aportados
-            por el vendedor.
+            Un enlace HTTPS por línea, máximo 5. No se aceptan credenciales en
+            la dirección.
           </p>
-          <FieldError name="relevantLinks" state={state} />
+          <FieldError name="externalLinks" state={state} />
         </div>
       </Section>
 
       <Section
         title="Fotos"
-        description={
-          editing
-            ? `La publicación tiene ${vehicle?.photoCount ?? 0} foto(s). Déjalo vacío para conservarlas o selecciona entre 1 y 8 para reemplazarlas.`
-            : "Agrega entre 1 y 8 fotos JPEG, PNG o WebP. La primera será la portada y cada archivo puede pesar máximo 5 MB."
-        }
+        description="Cada publicación debe conservar entre 5 y 8 fotos JPEG, PNG o WebP de máximo 5 MB."
       >
-        <div className="sm:col-span-2">
-          <Label htmlFor="photos">Fotos del vehículo</Label>
-          <input
-            id="photos"
-            name="photos"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            multiple
-            required={!editing}
-            className="border-linea file:bg-primario rounded-control text-cuerpo w-full border bg-white p-2 file:mr-3 file:rounded-lg file:border-0 file:px-4 file:py-2 file:font-semibold file:text-white"
-            aria-describedby="photos-error"
-          />
-          <FieldError name="photos" state={state} />
-        </div>
+        <VehiclePhotoEditor
+          key={state.revision ?? 0}
+          existingPhotos={vehicle?.photos}
+          error={state.errors?.photos?.[0]}
+        />
       </Section>
 
       <div className="self-end sm:w-64">

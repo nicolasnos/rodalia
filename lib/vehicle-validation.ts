@@ -16,6 +16,32 @@ const optionalPositiveInteger = z.preprocess(
     .union([z.literal(""), z.coerce.number().int().positive()])
     .transform((value) => value || undefined),
 );
+const optionalNonnegativeInteger = z.preprocess(
+  (value) => value ?? "",
+  z
+    .union([z.literal(""), z.coerce.number().int().min(0).max(20)])
+    .transform((value) => (value === "" ? undefined : value)),
+);
+const optionalUuid = z.preprocess(
+  (value) => value ?? "",
+  z.union([z.literal(""), z.uuid()]).transform((value) => value || undefined),
+);
+const httpsUrl = z
+  .url("Revisa este enlace.")
+  .max(2000)
+  .refine((value) => {
+    try {
+      const url = new URL(value);
+      return (
+        url.protocol === "https:" &&
+        Boolean(url.hostname) &&
+        !url.username &&
+        !url.password
+      );
+    } catch {
+      return false;
+    }
+  }, "El enlace debe usar HTTPS y no incluir credenciales.");
 
 export const vehicleSchema = z
   .object({
@@ -82,21 +108,23 @@ export const vehicleSchema = z
     interiorColor: optionalText(60),
     doors: optionalPositiveInteger,
     seats: optionalPositiveInteger,
+    ownersCount: optionalNonnegativeInteger,
     licensePlate: z
       .string()
       .trim()
       .toUpperCase()
       .max(10, "Revisa la placa.")
       .transform((value) => value || undefined),
+    plateDepartmentId: optionalUuid,
+    plateCityId: optionalUuid,
     price: z.coerce
       .number()
       .positive("Escribe un precio mayor que cero.")
       .max(99_999_999_999),
     isNegotiable: z.coerce.boolean(),
     acceptsTrade: z.coerce.boolean(),
-    relevantLinks: z
-      .array(z.url("Revisa este enlace.").max(2000))
-      .max(5, "Agrega máximo 5 enlaces."),
+    externalLinks: z.array(httpsUrl).max(5, "Agrega máximo 5 enlaces."),
+    photoManifest: z.string().min(2, "Revisa la selección de fotos."),
   })
   .superRefine((data, ctx) => {
     if (data.condition === "NEW" && data.mileageKm > 1000) {
@@ -107,11 +135,15 @@ export const vehicleSchema = z
       });
     }
 
-    if (data.vehicleType === "MOTORCYCLE") {
-      return;
+    if (Boolean(data.plateDepartmentId) !== Boolean(data.plateCityId)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["plateCityId"],
+        message: "Elige departamento y ciudad de placa.",
+      });
     }
 
-    if (!data.bodyType) {
+    if (data.vehicleType !== "MOTORCYCLE" && !data.bodyType) {
       ctx.addIssue({
         code: "custom",
         path: ["bodyType"],
@@ -120,36 +152,52 @@ export const vehicleSchema = z
     }
   });
 
+export type VehicleSubmittedValues = {
+  [key: string]: string | boolean | string[];
+};
+
 export type VehicleFormState = {
   errors?: Record<string, string[] | undefined>;
   message?: string;
+  values?: VehicleSubmittedValues;
+  revision?: number;
 };
 
 export function vehicleInputFromFormData(formData: FormData) {
-  return {
-    vehicleType: formData.get("vehicleType"),
-    condition: formData.get("condition"),
-    make: formData.get("make"),
-    model: formData.get("model"),
-    trim: formData.get("trim"),
-    year: formData.get("year"),
-    bodyType: formData.get("bodyType"),
-    description: formData.get("description"),
-    mileageKm: formData.get("mileageKm"),
-    fuelType: formData.get("fuelType"),
-    transmission: formData.get("transmission"),
-    drivetrain: formData.get("drivetrain"),
-    exteriorColor: formData.get("exteriorColor"),
-    interiorColor: formData.get("interiorColor"),
-    doors: formData.get("doors"),
-    seats: formData.get("seats"),
-    licensePlate: formData.get("licensePlate"),
-    price: formData.get("price"),
+  const text = (name: string) => String(formData.get(name) ?? "");
+  const values: VehicleSubmittedValues = {
+    vehicleType: text("vehicleType"),
+    condition: text("condition"),
+    make: text("make"),
+    model: text("model"),
+    trim: text("trim"),
+    year: text("year"),
+    bodyType: text("bodyType"),
+    description: text("description"),
+    mileageKm: text("mileageKm"),
+    fuelType: text("fuelType"),
+    transmission: text("transmission"),
+    drivetrain: text("drivetrain"),
+    exteriorColor: text("exteriorColor"),
+    interiorColor: text("interiorColor"),
+    doors: text("doors"),
+    seats: text("seats"),
+    ownersCount: text("ownersCount"),
+    licensePlate: text("licensePlate"),
+    plateDepartmentId: text("plateDepartmentId"),
+    plateCityId: text("plateCityId"),
+    price: text("price"),
     isNegotiable: formData.get("isNegotiable") === "on",
     acceptsTrade: formData.get("acceptsTrade") === "on",
-    relevantLinks: String(formData.get("relevantLinks") ?? "")
-      .split(/\r?\n/)
-      .map((value) => value.trim())
-      .filter(Boolean),
+    externalLinks: Array.from(
+      new Set(
+        text("externalLinks")
+          .split(/\r?\n/)
+          .map((value) => value.trim())
+          .filter(Boolean),
+      ),
+    ),
+    photoManifest: text("photoManifest"),
   };
+  return values;
 }

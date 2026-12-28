@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export type VehicleStatus = "disponible" | "vendido";
+export type VehicleStatus =
+  "borrador" | "disponible" | "reservado" | "vendido" | "archivado";
 
 export type VehicleListing = {
   id: string;
@@ -12,7 +13,7 @@ export type VehicleListing = {
   title: string;
   specs: string;
   tags?: string[];
-  relevantLinks?: string[];
+  externalLinks?: string[];
   editHref?: string;
   seller: {
     initials: string;
@@ -29,12 +30,23 @@ export type VehicleListing = {
 };
 
 const photoTone: Record<VehicleStatus, string> = {
+  borrador: "bg-[linear-gradient(180deg,#64748b_0%,#334155_100%)]",
   disponible: "bg-[linear-gradient(180deg,#3d7bff_0%,#1a4fd4_100%)]",
+  reservado: "bg-[linear-gradient(180deg,#d97706_0%,#92400e_100%)]",
   vendido: "bg-[linear-gradient(180deg,#24344a_0%,#121c2c_100%)]",
+  archivado: "bg-[linear-gradient(180deg,#64748b_0%,#334155_100%)]",
+};
+const statusLabels: Record<VehicleStatus, string> = {
+  borrador: "Borrador",
+  disponible: "Disponible",
+  reservado: "Reservado",
+  vendido: "Vendido",
+  archivado: "Archivado",
 };
 
 export function VehicleCard({ listing }: { listing: VehicleListing }) {
   const sold = listing.status === "vendido";
+  const unavailable = sold || listing.status === "archivado";
 
   return (
     <article className="rounded-tarjeta bg-tarjeta flex w-full max-w-[360px] flex-col overflow-hidden shadow-[0_8px_24px_rgba(11,31,58,0.08)]">
@@ -46,6 +58,7 @@ export function VehicleCard({ listing }: { listing: VehicleListing }) {
             src={listing.photoUrl}
             alt={listing.photoAlt ?? listing.title}
             fill
+            unoptimized
             sizes="(max-width: 640px) 100vw, 360px"
             className="object-cover"
           />
@@ -55,7 +68,7 @@ export function VehicleCard({ listing }: { listing: VehicleListing }) {
             sold ? "bg-confianza" : "bg-sello"
           }`}
         >
-          {sold ? "Vendido" : "Disponible"}
+          {statusLabels[listing.status]}
         </span>
         {!listing.photoUrl ? (
           <p className="font-display text-cuerpo font-bold tracking-wide text-white">
@@ -96,16 +109,16 @@ export function VehicleCard({ listing }: { listing: VehicleListing }) {
           </ul>
         ) : null}
 
-        {listing.relevantLinks && listing.relevantLinks.length > 0 ? (
+        {listing.externalLinks && listing.externalLinks.length > 0 ? (
           <div className="text-nota">
             <p className="text-secundario">Enlaces aportados por el vendedor</p>
             <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
-              {listing.relevantLinks.map((url, index) => (
+              {listing.externalLinks.map((url, index) => (
                 <li key={url}>
                   <a
                     href={url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noreferrer nofollow"
                     className="text-primario font-semibold hover:underline"
                   >
                     Ver enlace {index + 1}
@@ -150,7 +163,7 @@ export function VehicleCard({ listing }: { listing: VehicleListing }) {
           </Link>
         ) : null}
 
-        {sold || !listing.action.href ? (
+        {unavailable || !listing.action.href ? (
           <button
             type="button"
             disabled

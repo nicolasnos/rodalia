@@ -19,11 +19,15 @@ const validVehicle = {
   interiorColor: "",
   doors: "4",
   seats: "5",
+  ownersCount: "2",
   licensePlate: "abc123",
+  plateDepartmentId: "",
+  plateCityId: "",
   price: "58900000",
   isNegotiable: true,
   acceptsTrade: false,
-  relevantLinks: ["https://example.com/publicacion"],
+  externalLinks: ["https://example.com/publicacion"],
+  photoManifest: JSON.stringify({ items: [], primary: "foto" }),
 };
 
 describe("vehicleSchema", () => {
@@ -74,7 +78,7 @@ describe("vehicleSchema", () => {
       ...validVehicle,
       price: "0",
       mileageKm: "-1",
-      relevantLinks: ["no-es-url"],
+      externalLinks: ["no-es-url"],
     });
 
     expect(result.success).toBe(false);
@@ -82,7 +86,37 @@ describe("vehicleSchema", () => {
       const errors = result.error.flatten().fieldErrors;
       expect(errors.price).toBeDefined();
       expect(errors.mileageKm).toBeDefined();
-      expect(errors.relevantLinks).toBeDefined();
+      expect(errors.externalLinks).toBeDefined();
     }
+  });
+
+  it.each([
+    "http://example.com",
+    "javascript:alert(1)",
+    "https://usuario:clave@example.com",
+  ])("rechaza el enlace inseguro %s", (url) => {
+    const result = vehicleSchema.safeParse({
+      ...validVehicle,
+      externalLinks: [url],
+    });
+    expect(result.success).toBe(false);
+  });
+
+  it("acepta propietarios y exige que departamento y ciudad vayan juntos", () => {
+    const valid = vehicleSchema.safeParse({
+      ...validVehicle,
+      plateDepartmentId: "11111111-1111-4111-8111-111111111111",
+      plateCityId: "22222222-2222-4222-8222-222222222222",
+    });
+    expect(valid.success).toBe(true);
+    if (valid.success) {
+      expect(valid.data.ownersCount).toBe(2);
+    }
+
+    const invalid = vehicleSchema.safeParse({
+      ...validVehicle,
+      plateDepartmentId: "11111111-1111-4111-8111-111111111111",
+    });
+    expect(invalid.success).toBe(false);
   });
 });

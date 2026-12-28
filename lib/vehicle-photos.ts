@@ -1,115 +1,82 @@
-import { randomUUID } from "node:crypto";
-import { mkdir, unlink, writeFile } from "node:fs/promises";
-import path from "node:path";
+import sharp from "sharp";
 
-const MAX_PHOTOS = 8;
-const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
-const uploadDirectory = path.join(
-  process.cwd(),
-  "public",
-  "uploads",
-  "vehicles",
-);
+import {
+  MAX_PHOTO_BYTES,
+  MAX_VEHICLE_PHOTOS,
+  MIN_VEHICLE_PHOTOS,
+} from "@/lib/vehicle-photo-constants";
 
-type PhotoKind = { extension: "jpg" | "png" | "webp"; mime: string };
+export {
+  MAX_PHOTO_BYTES,
+  MAX_VEHICLE_PHOTOS,
+  MIN_VEHICLE_PHOTOS,
+} from "@/lib/vehicle-photo-constants";
+const MAX_INPUT_PIXELS = 40_000_000;
+const MAX_OUTPUT_EDGE = 2_000;
 
-function detectPhoto(bytes: Uint8Array): PhotoKind | null {
-  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
-    return { extension: "jpg", mime: "image/jpeg" };
+const acceptedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
+
+export type ProcessedVehiclePhoto = {
+  bytes: Uint8Array;
+  contentType: "image/webp";
+  byteSize: number;
+  width: number;
+  height: number;
+};
+
+export async function processVehiclePhoto(
+  photo: File,
+): Promise<ProcessedVehiclePhoto> {
+  if (photo.size === 0 || photo.size > MAX_PHOTO_BYTES) {
+    throw new Error("Cada foto debe pesar máximo 5 MB.");
   }
-  if (
-    bytes[0] === 0x89 &&
-    bytes[1] === 0x50 &&
-    bytes[2] === 0x4e &&
-    bytes[3] === 0x47
-  ) {
-    return { extension: "png", mime: "image/png" };
+  if (!acceptedTypes.has(photo.type)) {
+    throw new Error("Usa fotos JPEG, PNG o WebP válidas.");
   }
+
+  const input = Buffer.from(await photo.arrayBuffer());
+  const image = sharp(input, {
+    failOn: "error",
+    limitInputPixels: MAX_INPUT_PIXELS,
+    animated: false,
+  });
+  const metadata = await image.metadata();
   if (
-    String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" &&
-    String.fromCharCode(...bytes.slice(8, 12)) === "WEBP"
+    !metadata.width ||
+    !metadata.height ||
+    (metadata.pages ?? 1) !== 1 ||
+    !["jpeg", "png", "webp"].includes(metadata.format ?? "")
   ) {
-    return { extension: "webp", mime: "image/webp" };
+    throw new Error("La foto no es una imagen válida o es animada.");
+  }
+
+  const { data, info } = await image
+    .rotate()
+    .resize({
+      width: MAX_OUTPUT_EDGE,
+      height: MAX_OUTPUT_EDGE,
+      fit: "inside",
+      withoutEnlargement: true,
+    })
+    .webp({ quality: 82 })
+    .toBuffer({ resolveWithObject: true });
+
+  return {
+    bytes: data,
+    contentType: "image/webp",
+    byteSize: data.byteLength,
+    width: info.width,
+    height: info.height,
+  };
+}
+
+export function validatePhotoCount(count: number) {
+  if (count < MIN_VEHICLE_PHOTOS || count > MAX_VEHICLE_PHOTOS) {
+    return `Debes dejar entre ${MIN_VEHICLE_PHOTOS} y ${MAX_VEHICLE_PHOTOS} fotos.`;
   }
   return null;
 }
 
-export type SavedVehiclePhoto = {
-  url: string;
-  absolutePath: string;
-};
-
-export function localVehiclePhoto(url: unknown): SavedVehiclePhoto | null {
-  if (typeof url !== "string") {
-    return null;
-  }
-  const match = url.match(
-    /^\/uploads\/vehicles\/([0-9a-f-]+\.(?:jpg|png|webp))$/,
-  );
-  const filename = match?.[1];
-  if (!filename) {
-    return null;
-  }
-  return {
-    url,
-    absolutePath: path.join(uploadDirectory, filename),
-  };
-}
-
-export async function saveVehiclePhotos(
-  photos: File[],
-): Promise<{ photos: SavedVehiclePhoto[] } | { error: string }> {
-  if (photos.length === 0) {
-    return { error: "Agrega al menos una foto." };
-  }
-  if (photos.length > MAX_PHOTOS) {
-    return { error: `Agrega máximo ${MAX_PHOTOS} fotos.` };
-  }
-
-  const validated: { bytes: Uint8Array; kind: PhotoKind }[] = [];
-  for (const photo of photos) {
-    if (photo.size > MAX_PHOTO_BYTES) {
-      return { error: "Cada foto debe pesar máximo 5 MB." };
-    }
-
-    const bytes = new Uint8Array(await photo.arrayBuffer());
-    const kind = detectPhoto(bytes);
-    if (!kind || photo.type !== kind.mime) {
-      return { error: "Usa fotos JPEG, PNG o WebP válidas." };
-    }
-    validated.push({ bytes, kind });
-  }
-
-  await mkdir(uploadDirectory, { recursive: true });
-  const saved: SavedVehiclePhoto[] = [];
-
-  try {
-    for (const photo of validated) {
-      const filename = `${randomUUID()}.${photo.kind.extension}`;
-      const absolutePath = path.join(uploadDirectory, filename);
-      await writeFile(absolutePath, photo.bytes, { flag: "wx" });
-      saved.push({
-        absolutePath,
-        url: `/uploads/vehicles/${filename}`,
-      });
-    }
-    return { photos: saved };
-  } catch (error) {
-    await removeVehiclePhotos(saved);
-    throw error;
-  }
-}
-
-export async function removeVehiclePhotos(photos: SavedVehiclePhoto[]) {
-  await Promise.all(
-    photos.map((photo) => unlink(photo.absolutePath).catch(() => undefined)),
-  );
-}
-
-export async function removeStoredVehiclePhotos(urls: readonly unknown[]) {
-  const localPhotos = urls
-    .map(localVehiclePhoto)
-    .filter((photo): photo is SavedVehiclePhoto => photo !== null);
-
-  await removeVehiclePhotos(localPhotos);
+export function vehiclePhotoObjectKey(vehicleId: string, photoId: string) {
+  return `vehicles/${vehicleId}/${photoId}.webp`;
 }

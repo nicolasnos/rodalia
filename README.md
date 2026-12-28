@@ -24,6 +24,25 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Fotos de vehículos con Prisma Storage
+
+Las fotos nuevas se guardan en un bucket privado mediante la API compatible con
+S3 de Prisma Storage. Antes de probar cargas en un entorno desplegado:
+
+1. Crea manualmente el bucket en Prisma Console.
+2. Crea una credencial de bucket con acceso `read_write`.
+3. Configura `PRISMA_STORAGE_ENDPOINT`, `PRISMA_STORAGE_BUCKET`,
+   `PRISMA_STORAGE_ACCESS_KEY_ID` y `PRISMA_STORAGE_SECRET_ACCESS_KEY` según
+   `.env.example`.
+
+Estas variables son privadas: no uses el prefijo `NEXT_PUBLIC_`. La aplicación
+convierte las imágenes a WebP y elimina EXIF/GPS antes de subirlas. Las fotos
+locales creadas por versiones anteriores siguen disponibles como legado; su
+migración al bucket se hará en una fase posterior.
+
+El build y las pruebas automatizadas no requieren un bucket. La carga real debe
+verificarse después de crear el bucket y configurar las cuatro variables.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

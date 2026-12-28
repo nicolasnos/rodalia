@@ -2,11 +2,15 @@ import Link from "next/link";
 
 import { CreateVehicleForm } from "@/components/vehicle-form";
 import { getCurrentSeller } from "@/lib/auth";
+import { getVehicleDepartments } from "@/lib/vehicle-catalog";
 
 export const instant = false;
 
 export default async function NewVehiclePage() {
-  const user = await getCurrentSeller();
+  const [user, departments] = await Promise.all([
+    getCurrentSeller(),
+    getVehicleDepartments(),
+  ]);
 
   if (!user?.seller) {
     return null;
@@ -33,7 +37,10 @@ export default async function NewVehiclePage() {
         </p>
       </div>
 
-      <CreateVehicleForm hasWhatsapp={Boolean(user.seller.whatsapp)} />
+      <CreateVehicleForm
+        hasWhatsapp={Boolean(user.seller.whatsapp)}
+        departments={departments}
+      />
     </main>
   );
 }
