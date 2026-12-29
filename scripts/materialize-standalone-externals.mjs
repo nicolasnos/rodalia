@@ -5,8 +5,12 @@ import { fileURLToPath } from "node:url";
 
 const HASH_SUFFIX = /-[0-9a-f]{16}$/i;
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const nextRoot = path.join(appRoot, ".next");
 const standaloneRoot = path.join(appRoot, ".next", "standalone");
-const hashedRoot = path.join(standaloneRoot, ".next", "node_modules");
+const hashedRoots = [
+  path.join(nextRoot, "node_modules"),
+  path.join(standaloneRoot, ".next", "node_modules"),
+];
 
 function isHashedExternal(name) {
   return HASH_SUFFIX.test(name);
@@ -203,19 +207,27 @@ async function main() {
     );
   }
 
-  const hashedPackages = await collectHashedPackages(hashedRoot);
+  let total = 0;
   let materialized = 0;
 
-  for (const hashedPackage of hashedPackages) {
-    console.log(`Materializando ${hashedPackage.hashedName}`);
-    if (await materializeHashedPackage(hashedPackage.hashedPath, hashedPackage.hashedName)) {
-      materialized += 1;
+  for (const hashedRoot of hashedRoots) {
+    const hashedPackages = await collectHashedPackages(hashedRoot);
+    total += hashedPackages.length;
+
+    for (const hashedPackage of hashedPackages) {
+      console.log(`Materializando ${path.relative(appRoot, hashedPackage.hashedPath)}`);
+      if (
+        await materializeHashedPackage(
+          hashedPackage.hashedPath,
+          hashedPackage.hashedName,
+        )
+      ) {
+        materialized += 1;
+      }
     }
   }
 
-  console.log(
-    `Standalone externals materializados: ${materialized}/${hashedPackages.length}`,
-  );
+  console.log(`Standalone externals materializados: ${materialized}/${total}`);
 }
 
 await main();
